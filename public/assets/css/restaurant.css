@@ -1,0 +1,348 @@
+/* ============================================================
+   MEKLTI — public restaurant page (mobile-first)
+   ============================================================ */
+.pub-restaurant {
+  background: var(--bg);
+}
+
+.pub-cover {
+  height: 210px;
+  position: relative;
+  background: linear-gradient(
+    120deg,
+    var(--r-primary, #173f35),
+    var(--r-secondary, #286b55)
+  );
+}
+.pub-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pub-cover-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 40%, rgba(0, 0, 0, 0.28));
+}
+
+.pub-header {
+  margin-top: -46px;
+  position: relative;
+  z-index: 2;
+}
+.pub-head-inner {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+}
+.pub-logo {
+  width: 86px;
+  height: 86px;
+  border-radius: 22px;
+  background: #fff;
+  border: 3px solid var(--bg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pub-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pub-logo span {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--r-primary, #173f35);
+}
+.pub-title-wrap {
+  padding-bottom: 0.35rem;
+  min-width: 0;
+}
+.pub-name {
+  font-size: 1.55rem;
+  margin: 0;
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}
+.pub-type {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.32);
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  margin-top: 0.2rem;
+}
+.pub-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-inline-start: 0.5rem;
+  padding: 0.16rem 0.65rem;
+  border-radius: 999px;
+}
+.pub-status i {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  display: inline-block;
+}
+.pub-status-open {
+  background: rgba(46, 125, 79, 0.16);
+  color: #1c5c37;
+}
+.pub-status-open i {
+  background: #2e7d4f;
+}
+.pub-status-closed {
+  background: rgba(179, 66, 58, 0.14);
+  color: #8f332c;
+}
+.pub-status-closed i {
+  background: #b3423a;
+}
+.pub-desc {
+  color: var(--text-2);
+  max-width: 60ch;
+  margin-top: 0.8rem;
+}
+
+.pub-info {
+  padding: 0.9rem 0 0.2rem;
+}
+.pub-info-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.pub-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.42rem 0.95rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none !important;
+}
+.pub-chip:hover {
+  border-color: var(--r-secondary, #286b55);
+}
+
+.pub-hours {
+  padding: 0.6rem 0;
+}
+.hours-details {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.8rem 1.1rem;
+}
+.hours-details summary {
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.92rem;
+}
+.hours-table {
+  width: 100%;
+  margin-top: 0.7rem;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+.hours-table th {
+  text-align: start;
+  color: var(--text-2);
+  font-weight: 600;
+  padding: 0.3rem 0.5rem 0.3rem 0;
+}
+.hours-table td {
+  padding: 0.3rem 0;
+}
+.hours-table span {
+  display: block;
+}
+.hours-table .closed {
+  color: var(--text-2);
+}
+
+/* Category nav */
+.pub-catnav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(252, 251, 248, 0.94);
+  backdrop-filter: blur(8px);
+  border-block: 1px solid var(--border);
+  margin-top: 0.8rem;
+}
+.pub-catnav-scroll {
+  display: flex;
+  gap: 0.45rem;
+  overflow-x: auto;
+  padding: 0.55rem 1rem;
+  scrollbar-width: none;
+}
+.pub-catnav-scroll::-webkit-scrollbar {
+  display: none;
+}
+.pub-cattab {
+  flex: none;
+  padding: 0.42rem 1rem;
+  border-radius: 999px;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none !important;
+  scroll-margin-inline-start: 1rem;
+}
+.pub-cattab.active {
+  background: var(--r-primary, #173f35);
+  border-color: var(--r-primary, #173f35);
+  color: #fff;
+}
+
+/* Menu */
+.pub-menu {
+  padding: 1.2rem 0 3rem;
+}
+.pub-section {
+  scroll-margin-top: 70px;
+  padding-top: 0.4rem;
+  margin-bottom: 1.6rem;
+}
+.pub-cat-title {
+  font-size: 1.25rem;
+  margin-bottom: 0.9rem;
+  color: var(--r-primary, #173f35);
+}
+.pub-items {
+  display: grid;
+  gap: 0.8rem;
+}
+.pub-items-cards {
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+}
+.pub-items-list {
+  grid-template-columns: 1fr;
+  max-width: 640px;
+}
+
+.pub-item {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow);
+}
+.pub-items-list .pub-item {
+  flex-direction: row;
+}
+.pub-item.unavailable {
+  opacity: 0.55;
+}
+.pub-item-img {
+  position: relative;
+  height: 160px;
+  background: var(--cream);
+  flex: none;
+}
+.pub-items-list .pub-item-img {
+  width: 110px;
+  height: auto;
+  min-height: 100px;
+}
+.pub-item-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pub-featured {
+  position: absolute;
+  top: 0.5rem;
+  inset-inline-start: 0.5rem;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+}
+.pub-item-body {
+  padding: 0.85rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1;
+}
+.pub-item-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  align-items: baseline;
+}
+.pub-item-head h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+.pub-price {
+  font-weight: 800;
+  color: var(--r-secondary, #286b55);
+  white-space: nowrap;
+}
+.pub-item-desc {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-2);
+}
+.pub-unavailable {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--danger);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.pub-empty {
+  text-align: center;
+  color: var(--text-2);
+  padding: 3rem 0;
+}
+.pub-empty-item {
+  color: var(--text-2);
+  font-size: 0.9rem;
+}
+
+.pub-footer {
+  border-top: 1px solid var(--border);
+  padding: 1.4rem 0 2rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-2);
+}
+.pub-footer-inner {
+  display: grid;
+  gap: 0.3rem;
+}
+.powered a {
+  font-weight: 700;
+}
+
+@media (min-width: 640px) {
+  .pub-cover {
+    height: 280px;
+  }
+}

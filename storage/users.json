@@ -1,0 +1,32 @@
+[
+    {
+        "id": "user_854b68c66d89d685",
+        "role": "admin",
+        "name": "Admin Test",
+        "email": "admin@meklti.test",
+        "phone": "",
+        "password": "$2y$12$H9RPDlBkXvMVWTbSf8VNfe9Df3iD6h2l/5mqTm814qX2JtvivuZAy",
+        "invitationId": null,
+        "createdAt": "2026-11-26T08:47:57+00:00"
+    },
+    {
+        "id": "user_f91ef3464bd39da9",
+        "role": "owner",
+        "name": "Owner Test",
+        "email": "owner@meklti.test",
+        "phone": "+21620123456",
+        "password": "$2y$12$aw9BN4xsqCJB6Vdab8lA7uNwqGXKmta7HvF0qMwFRM.u21HOfyAAK",
+        "invitationId": "inv_c49973e2185311f7",
+        "createdAt": "2026-11-26T08:48:14+00:00"
+    },
+    {
+        "id": "user_0d427ae1e08c50aa",
+        "role": "owner",
+        "name": "Owner Two",
+        "email": "owner2@meklti.test",
+        "phone": "+21620123457",
+        "password": "$2y$12$lNCg2tL5dQpnUHVzMioXt.3hlc0JrcLPBmn/U2ULvQ3LkJI4wggt.",
+        "invitationId": "inv_b14fede01017a42d",
+        "createdAt": "2026-11-26T08:49:59+00:00"
+    }
+]

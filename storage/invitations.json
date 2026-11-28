@@ -1,0 +1,38 @@
+[
+    {
+        "id": "inv_c49973e2185311f7",
+        "token": "508008d2501050ba8becf4e5e84f87431b58be8cfb84264a",
+        "email": "owner@meklti.test",
+        "restaurantName": "Le Gourmet",
+        "status": "used",
+        "createdBy": "user_854b68c66d89d685",
+        "createdAt": "2026-11-26T08:48:13+00:00",
+        "expiresAt": "2026-12-10T08:48:13+00:00",
+        "usedAt": "2026-11-26T08:48:14+00:00",
+        "usedBy": "user_f91ef3464bd39da9"
+    },
+    {
+        "id": "inv_fb2ceab49a8aff61",
+        "token": "9b37f95010cc940a1ff503ffc19820792a8510f56ca1c218",
+        "email": "owner@meklti.test",
+        "restaurantName": "Le Gourmet",
+        "status": "pending",
+        "createdBy": "user_854b68c66d89d685",
+        "createdAt": "2026-11-26T08:49:19+00:00",
+        "expiresAt": "2026-12-10T08:49:19+00:00",
+        "usedAt": null,
+        "usedBy": null
+    },
+    {
+        "id": "inv_b14fede01017a42d",
+        "token": "ca300c7a803463f927a28cbbe171a9404ae6df2a159dd41d",
+        "email": "owner2@meklti.test",
+        "restaurantName": "Le Gourmet",
+        "status": "used",
+        "createdBy": "user_854b68c66d89d685",
+        "createdAt": "2026-11-26T08:49:57+00:00",
+        "expiresAt": "2026-12-10T08:49:57+00:00",
+        "usedAt": "2026-11-26T08:49:59+00:00",
+        "usedBy": "user_0d427ae1e08c50aa"
+    }
+]

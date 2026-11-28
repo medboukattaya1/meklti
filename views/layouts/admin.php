@@ -1,0 +1,79 @@
+<?php /** Admin panel layout. */
+$user = current_user();
+$__path = current_path();
+$nav = [
+    ['path' => 'admin', 'key' => 'nav.overview'],
+    ['path' => 'admin/restaurants', 'key' => 'admin.restaurants'],
+    ['path' => 'admin/users', 'key' => 'admin.users'],
+    ['path' => 'admin/invitations', 'key' => 'admin.invitations'],
+    ['path' => 'admin/settings', 'key' => 'admin.settings'],
+];
+?>
+<!DOCTYPE html>
+<html lang="<?= e(i18n_locale()) ?>" dir="<?= e(i18n_dir()) ?>">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?= e($title ?? APP_NAME) ?> · <?= e(APP_NAME) ?></title>
+    <link rel="icon" href="<?= asset('images/favicon.svg') ?>" type="image/svg+xml">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="<?= asset('css/main.css') ?>">
+    <link rel="stylesheet" href="<?= asset('css/components.css') ?>">
+    <link rel="stylesheet" href="<?= asset('css/dashboard.css') ?>">
+</head>
+
+<body class="dashboard admin-panel<?= i18n_dir() === 'rtl' ? ' rtl' : '' ?>">
+    <div id="toasts" class="toasts" aria-live="polite">
+        <?php $__flash = flash();
+        if ($__flash): ?>
+            <div class="toast toast-<?= e($__flash['type']) ?>"><?= e($__flash['message']) ?></div>
+        <?php endif; ?>
+    </div>
+    <div class="dash-shell">
+        <aside class="dash-sidebar" id="sidebar">
+            <a class="dash-brand" href="<?= url('admin') ?>">
+                <span class="brand-mark">م</span>
+                <span class="brand-name"><?= e(APP_NAME) ?> · <?= e(t('admin.panel')) ?></span>
+            </a>
+            <nav class="dash-nav">
+                <?php foreach ($nav as $item):
+                    $active = $__path === $item['path']; ?>
+                    <a class="dash-nav-item<?= $active ? ' active' : '' ?>" href="<?= url($item['path']) ?>">
+                        <span class="nav-icon">●</span>
+                        <span><?= e(t($item['key'])) ?></span>
+                    </a>
+                <?php endforeach; ?>
+            </nav>
+            <div class="dash-sidebar-footer">
+                <a class="btn btn-ghost btn-sm btn-block"
+                    href="<?= url('dashboard') ?>"><?= e(t('nav.my_restaurant')) ?></a>
+                <a class="btn btn-ghost btn-sm btn-block" href="<?= url('logout') ?>"><?= e(t('nav.logout')) ?></a>
+            </div>
+        </aside>
+        <div class="dash-main">
+            <header class="dash-topbar">
+                <button class="dash-burger" id="sidebarToggle" aria-label="<?= e(t('nav.menu')) ?>">☰</button>
+                <div class="dash-topbar-title"><?= e($title ?? '') ?></div>
+                <div class="dash-topbar-actions">
+                    <div class="lang-switch">
+                        <?php foreach (['fr' => 'FR', 'en' => 'EN', 'ar' => 'ع'] as $l => $label): ?>
+                            <a class="lang-link<?= i18n_locale() === $l ? ' active' : '' ?>"
+                                href="<?= url('lang?lang=' . $l) ?>"><?= $label ?></a>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+            </header>
+            <main class="dash-content">
+                <?= $content ?>
+            </main>
+        </div>
+    </div>
+    <script src="<?= asset('js/main.js') ?>" defer></script>
+    <script src="<?= asset('js/notifications.js') ?>" defer></script>
+    <script src="<?= asset('js/dashboard.js') ?>" defer></script>
+</body>
+
+</html>

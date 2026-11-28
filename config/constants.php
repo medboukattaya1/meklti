@@ -1,0 +1,37 @@
+<?php
+define('APP_NAME', 'Meklti');
+define('APP_NAME_AR', 'ماكلتي');
+define('APP_TAGLINE', 'Your restaurant, one scan away.');
+define('APP_VERSION', '1.0.0');
+
+define('DEFAULT_LOCALE', 'fr');
+define('APP_TIMEZONE', 'Africa/Tunis');
+define('DEFAULT_CURRENCY', 'TND');
+
+define('SESSION_NAME', 'MEKLTI_SESS');
+define('CSRF_TOKEN_NAME', '_csrf');
+define('SESSION_IDLE_TIMEOUT', 7200); // seconds
+
+define('UPLOAD_MAX_SIZE', 4 * 1024 * 1024); // 4 MB
+define('UPLOAD_ALLOWED_MIME', ['image/jpeg', 'image/png', 'image/webp']);
+
+define('INVITATION_DEFAULT_TTL_DAYS', 14);
+define('LOGIN_RATE_LIMIT_MAX', 6);
+define('LOGIN_RATE_LIMIT_WINDOW', 600); // seconds
+
+define('RESTAURANT_TYPES', [
+    'restaurant' => 'Restaurant',
+    'cafe' => 'Café',
+    'fastfood' => 'Fast food',
+    'pizzeria' => 'Pizzeria',
+    'bakery' => 'Bakery',
+    'pastry' => 'Pastry shop',
+    'tunisian' => 'Traditional Tunisian food',
+    'seafood' => 'Seafood',
+    'other' => 'Other',
+]);
+
+define('WEEKDAYS', ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']);
+
+define('MENUS_LAYOUTS', ['list', 'cards']);
+define('PAGE_LANGUAGES', ['fr', 'en', 'ar']);

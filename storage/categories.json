@@ -1,0 +1,34 @@
+[
+    {
+        "id": "category_ee9ac6cc46037011",
+        "restaurantId": "restaurant_e4323e0daabf2de1",
+        "name": "Entrées",
+        "order": 0,
+        "active": true,
+        "createdAt": "2026-11-26T09:10:40+00:00"
+    },
+    {
+        "id": "category_dcc86f77553bd08c",
+        "restaurantId": "restaurant_e4323e0daabf2de1",
+        "name": "Plats traditionnels",
+        "order": 1,
+        "active": true,
+        "createdAt": "2026-11-26T09:10:40+00:00"
+    },
+    {
+        "id": "category_1c517a8262e94f5f",
+        "restaurantId": "restaurant_e4323e0daabf2de1",
+        "name": "Desserts",
+        "order": 2,
+        "active": true,
+        "createdAt": "2026-11-26T09:10:40+00:00"
+    },
+    {
+        "id": "category_b07fb151464d9bc4",
+        "restaurantId": "restaurant_e4323e0daabf2de1",
+        "name": "Boissons",
+        "order": 3,
+        "active": true,
+        "createdAt": "2026-11-26T09:10:40+00:00"
+    }
+]

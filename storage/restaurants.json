@@ -1,0 +1,95 @@
+[
+    {
+        "id": "restaurant_e4323e0daabf2de1",
+        "ownerId": "user_f91ef3464bd39da9",
+        "name": "Le Gourmet",
+        "slug": "le-gourmet",
+        "description": "Cuisine tunisienne moderne au coeur de Sfax.",
+        "type": "tunisian",
+        "logo": "",
+        "cover": "",
+        "phone": "+216 20 123 456",
+        "whatsapp": "+216 20 123 456",
+        "email": "",
+        "website": "",
+        "facebook": "",
+        "instagram": "",
+        "country": "Tunisia",
+        "city": "Sfax",
+        "address": "Rue Habib Bourguiba, Sfax",
+        "mapsUrl": "https://maps.google.com/?q=Sfax",
+        "currency": "TND",
+        "timezone": "Africa/Tunis",
+        "language": "ar",
+        "primaryColor": "#173F35",
+        "secondaryColor": "#286B55",
+        "menuLayout": "cards",
+        "showDescriptions": true,
+        "showUnavailable": false,
+        "openingHours": {
+            "monday": {
+                "enabled": true,
+                "slots": [
+                    {
+                        "open": "08:00",
+                        "close": "22:00"
+                    }
+                ]
+            },
+            "tuesday": {
+                "enabled": true,
+                "slots": [
+                    {
+                        "open": "08:00",
+                        "close": "22:00"
+                    }
+                ]
+            },
+            "wednesday": {
+                "enabled": true,
+                "slots": [
+                    {
+                        "open": "08:00",
+                        "close": "22:00"
+                    }
+                ]
+            },
+            "thursday": {
+                "enabled": true,
+                "slots": [
+                    {
+                        "open": "08:00",
+                        "close": "22:00"
+                    }
+                ]
+            },
+            "friday": {
+                "enabled": true,
+                "slots": [
+                    {
+                        "open": "08:00",
+                        "close": "23:00"
+                    }
+                ]
+            },
+            "saturday": {
+                "enabled": true,
+                "slots": [
+                    {
+                        "open": "09:00",
+                        "close": "23:00"
+                    }
+                ]
+            },
+            "sunday": {
+                "enabled": false,
+                "slots": []
+            }
+        },
+        "published": true,
+        "onboardingStep": 6,
+        "onboardingComplete": true,
+        "oldSlugs": [],
+        "createdAt": "2026-11-26T09:10:40+00:00"
+    }
+]

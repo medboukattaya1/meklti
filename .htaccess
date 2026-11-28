@@ -1,0 +1,17 @@
+# ─── Meklti Apache config ───────────────────────────────────────
+# This file lives at the project root. If public/ is the docroot,
+# also see public/.htaccess below.
+
+Options -Indexes
+
+# Block direct access to sensitive paths if the project root is ever exposed
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Protect storage, config, app, views, locales, vendor
+    RewriteRule ^(storage|config|app|views|locales|vendor)/ - [F,L]
+</IfModule>
+
+<FilesMatch "\.json$">
+    Require all denied
+</FilesMatch>
