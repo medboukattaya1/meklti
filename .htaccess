@@ -1,17 +1,38 @@
-# ─── Meklti Apache config ───────────────────────────────────────
-# This file lives at the project root. If public/ is the docroot,
-# also see public/.htaccess below.
+# ─── Meklti Apache config (project root is the docroot) ─────────
 
 Options -Indexes
+DirectoryIndex index.php
 
-# Block direct access to sensitive paths if the project root is ever exposed
 <IfModule mod_rewrite.c>
     RewriteEngine On
+    RewriteBase /
 
-    # Protect storage, config, app, views, locales, vendor
-    RewriteRule ^(storage|config|app|views|locales|vendor)/ - [F,L]
+    # Serve existing root files/directories directly.
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Protect internal paths (config, app, views, locales, vendor, storage, scripts)
+    RewriteRule ^(storage|config|app|views|locales|vendor|scripts)/ - [F,L]
+
+    # Assets and uploads live under public/ but are exposed at /assets and /uploads through the front controller.
+    RewriteRule ^(assets|uploads)/.*$ index.php [QSA,L]
+
+    # Everything else → front controller at the project root
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>
 
 <FilesMatch "\.json$">
+    Require all denied
+</FilesMatch>
+
+# Block direct access to internal docs
+<FilesMatch "^(README\.md)$">
     Require all denied
 </FilesMatch>

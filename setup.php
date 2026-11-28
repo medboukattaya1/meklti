@@ -6,7 +6,7 @@
  * Usage: open /setup in the browser while no admin account exists,
  * or run `php setup.php <name> <email> <password>` from the project root.
  */
-require_once dirname(__DIR__) . '/config/app.php';
+require_once __DIR__ . '/config/app.php';
 require_once VENDOR_PATH . '/qrcode/QREncoder.php';
 
 foreach ([

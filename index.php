@@ -1,11 +1,11 @@
 <?php
 /**
- * Meklti — front controller.
+ * Meklti — front controller (project root).
  * All dynamic requests are routed here (see .htaccess / nginx conf).
  */
 declare(strict_types=1);
 
-require_once dirname(__DIR__) . '/config/app.php';
+require_once __DIR__ . '/config/app.php';
 require_once VENDOR_PATH . '/qrcode/QREncoder.php';
 
 foreach ([
@@ -46,10 +46,28 @@ if ($base !== '' && str_starts_with($path, $base)) {
     $path = trim(substr($path, strlen($base)), '/');
 }
 
+if ($path === "index.php") {
+    $path = "";
+}
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
-// static files & uploads are served directly by the web server; fallthrough guard:
+// Static assets & uploads live under public/ — serve them from the front
+// controller when the project root is the docroot (nginx/Apache fallthrough).
 if (preg_match('#^(assets|uploads)/#', $path)) {
+    $file = PUBLIC_PATH . '/' . $path;
+    $realBase = realpath(PUBLIC_PATH);
+    $realFile = realpath($file);
+    if ($realFile && str_starts_with($realFile, $realBase) && is_file($realFile)) {
+        $mime = ['css' => 'text/css', 'js' => 'application/javascript', 'svg' => 'image/svg+xml',
+                 'png' => 'image/png', 'jpg' => 'image/jpeg', 'jpeg' => 'image/jpeg',
+                 'webp' => 'image/webp', 'gif' => 'image/gif', 'ico' => 'image/x-icon',
+                 'woff' => 'font/woff', 'woff2' => 'font/woff2', 'ttf' => 'font/ttf'][
+                     strtolower(pathinfo($realFile, PATHINFO_EXTENSION))] ?? 'application/octet-stream';
+        header('Content-Type: ' . $mime);
+        header('Content-Length: ' . filesize($realFile));
+        readfile($realFile);
+        exit;
+    }
     http_response_code(404);
     echo 'Not found';
     exit;
