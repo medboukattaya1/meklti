@@ -1,8 +1,18 @@
 <?php
 /**
  * Database — single PDO connection to the MariaDB/MySQL server.
- * Credentials come from DDEV's standard env vars (db/db/db) with safe fallbacks.
+ * On DDEV: standard ddev credentials (db/db/db via env vars).
+ * Elsewhere (production server): mekltitn_db credentials, overridable via
+ * PROD_DB_HOST / PROD_DB_PORT / PROD_DB_NAME / PROD_DB_USER / PROD_DB_PASSWORD env vars.
  */
+
+/** True when running inside a DDEV container (or any DDEV-managed env). */
+function is_ddev_env(): bool
+{
+    return getenv('IS_DDEV_PROJECT') === 'true'
+        || getenv('DDEV_PROJECT') !== false
+        || (is_file('/var/www/html') && getenv('DDEV_SITENAME') !== false);
+}
 
 class Database
 {
@@ -13,11 +23,22 @@ class Database
         if (self::$pdo instanceof PDO)
             return self::$pdo;
 
-        $host = getenv('DB_HOST') ?: 'db';
-        $port = getenv('DB_PORT') ?: '3306';
-        $name = getenv('DB_NAME') ?: 'db';
-        $user = getenv('DB_USER') ?: 'db';
-        $pass = getenv('DB_PASSWORD') ?: 'db';
+        // DDEV environment → its standard db/db/db credentials on host 'db'.
+        // Otherwise (production/other server) → server credentials,
+        // overridable via env vars.
+        if (is_ddev_env()) {
+            $host = getenv('DB_HOST') ?: 'db';
+            $port = getenv('DB_PORT') ?: '3306';
+            $name = getenv('DB_NAME') ?: 'db';
+            $user = getenv('DB_USER') ?: 'db';
+            $pass = getenv('DB_PASSWORD') ?: 'db';
+        } else {
+            $host = getenv('PROD_DB_HOST') ?: 'localhost';
+            $port = getenv('PROD_DB_PORT') ?: '3306';
+            $name = getenv('PROD_DB_NAME') ?: 'mekltitn_db';
+            $user = getenv('PROD_DB_USER') ?: 'mekltitn_db';
+            $pass = getenv('PROD_DB_PASSWORD') ?: '#NR7sR#E&PH0Rw9*';
+        }
 
         $dsn = "mysql:host={$host};port={$port};dbname={$name};charset=utf8mb4";
         try {
