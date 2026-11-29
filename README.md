@@ -11,7 +11,29 @@ Meklti is a digital restaurant management and QR-menu platform built for restaur
   - `fileinfo` (upload MIME verification)
   - `session`, `json`, `mbstring` (standard)
 - Apache with `mod_rewrite` **or** nginx
-- Any OS (Linux, Windows, macOS) — no database, no Node.js, no Composer
+- Any OS (Linux, Windows, macOS) — no Node.js, no Composer
+- MySQL/MariaDB **5.7+** (JSON column support) with the `pdo_mysql` PHP extension
+
+## Database
+
+The app stores data in MySQL/MariaDB. It auto-detects its environment:
+
+- **DDEV (local dev)** — uses DDEV's standard `db`/`db` credentials automatically.
+- **Any other server (production)** — uses the production credentials below. Deploy with the docroot at the project root (the included `.htaccess` handles routing).
+
+| Setting | Value |
+|---------|-------|
+| host    | `localhost` |
+| port    | `3306` |
+| name    | `mekltitn_db` |
+| user    | `mekltitn_db` |
+| pass    | *(set in `app/Services/Database.php` or via `PROD_DB_PASSWORD` env var)* |
+
+Create the tables once after deployment:
+
+```bash
+php scripts/import-schema.php   # idempotent, safe to re-run
+```
 
 ## Project structure
 

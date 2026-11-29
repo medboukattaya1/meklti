@@ -18,6 +18,25 @@ class Database
 {
     private static ?PDO $pdo = null;
 
+    /**
+     * Log to the standard error log AND to storage/logs/app.log.
+     * Shared hosts often discard error_log() output, so the file copy is
+     * the one you can actually read. Creates the log dir if needed.
+     */
+    public static function log(string $message): void
+    {
+        error_log('[meklti] ' . $message);
+        try {
+            $dir = BASE_PATH . '/storage/logs';
+            if (!is_dir($dir))
+                @mkdir($dir, 0775, true);
+            $line = '[' . gmdate('c') . '] ' . $message . PHP_EOL;
+            @file_put_contents($dir . '/app.log', $line, FILE_APPEND | LOCK_EX);
+        } catch (Throwable) {
+            // Never let logging break the app.
+        }
+    }
+
     public static function pdo(): PDO
     {
         if (self::$pdo instanceof PDO)
@@ -48,7 +67,7 @@ class Database
                 PDO::ATTR_EMULATE_PREPARES => false,
             ]);
         } catch (PDOException $e) {
-            error_log('[meklti] DB connection failed: ' . $e->getMessage());
+            self::log('DB connection failed: ' . $e->getMessage());
             throw new RuntimeException('Database connection failed');
         }
         return self::$pdo;
