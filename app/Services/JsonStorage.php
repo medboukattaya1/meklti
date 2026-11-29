@@ -18,6 +18,7 @@ class JsonStorage
         'menu_items.json' => 'menu_items',
         'invitations.json' => 'invitations',
         'settings.json' => 'settings',
+        'contact_messages.json' => 'contact_messages',
     ];
 
     private string $table;
@@ -74,10 +75,41 @@ class JsonStorage
         if (!isset($row['id']))
             return false;
         try {
-            return Database::run(
-                "INSERT INTO `{$this->table}` (id, data) VALUES (?, ?)",
-                [$row['id'], json_encode($row, JSON_UNESCAPED_UNICODE)]
-            );
+            $columns = [
+                'id' => $row['id'],
+                'data' => json_encode($row, JSON_UNESCAPED_UNICODE),
+            ];
+            switch ($this->table) {
+                case 'users':
+                    $columns['email'] = mb_strtolower($row['email'] ?? '');
+                    $columns['role'] = $row['role'] ?? 'owner';
+                    break;
+                case 'restaurants':
+                    $columns['owner_id'] = $row['ownerId'] ?? '';
+                    $columns['slug'] = $row['slug'] ?? '';
+                    $columns['published'] = !empty($row['published']) ? 1 : 0;
+                    break;
+                case 'categories':
+                    $columns['restaurant_id'] = $row['restaurantId'] ?? '';
+                    $columns['sort_order'] = (int) ($row['order'] ?? 0);
+                    $columns['active'] = !empty($row['active']) ? 1 : 0;
+                    break;
+                case 'menu_items':
+                    $columns['restaurant_id'] = $row['restaurantId'] ?? '';
+                    $columns['category_id'] = $row['categoryId'] ?? '';
+                    $columns['sort_order'] = (int) ($row['order'] ?? 0);
+                    $columns['available'] = !empty($row['available']) ? 1 : 0;
+                    $columns['featured'] = !empty($row['featured']) ? 1 : 0;
+                    break;
+                case 'invitations':
+                    $columns['token'] = $row['token'] ?? '';
+                    $columns['status'] = $row['status'] ?? 'pending';
+                    $columns['expires_at'] = !empty($row['expiresAt'])
+                        ? gmdate('Y-m-d H:i:s', strtotime($row['expiresAt']))
+                        : null;
+                    break;
+            }
+            return Database::insert($this->table, $columns);
         } catch (PDOException $e) {
             error_log('[meklti] insert failed on ' . $this->table . ': ' . $e->getMessage());
             return false;

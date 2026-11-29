@@ -2,11 +2,15 @@
 <header class="site-header" id="siteHeader">
     <div class="container header-inner">
         <a class="brand" href="<?= url('') ?>">
-            <span class="brand-mark">م</span>
-            <span class="brand-text">
-                <span class="brand-name"><?= e(APP_NAME) ?></span>
-                <span class="brand-ar" dir="rtl"><?= e(APP_NAME_AR) ?></span>
-            </span>
+            <?php if (brand_logo()): ?>
+                <img class="brand-logo" src="<?= e(brand_logo()) ?>" alt="<?= e(APP_NAME) ?>">
+            <?php else: ?>
+                <span class="brand-mark">م</span>
+                <span class="brand-text">
+                    <span class="brand-name"><?= e(APP_NAME) ?></span>
+                    <span class="brand-ar" dir="rtl"><?= e(APP_NAME_AR) ?></span>
+                </span>
+            <?php endif; ?>
         </a>
         <nav class="site-nav" id="siteNav">
             <a href="<?= url('') ?>#features"><?= e(t('nav.features')) ?></a>
@@ -16,7 +20,7 @@
         </nav>
         <div class="header-actions">
             <div class="lang-switch">
-                <?php foreach (['fr' => 'FR', 'en' => 'EN', 'ar' => 'ع'] as $l => $label): ?>
+                <?php foreach (['ar' => 'AR', 'fr' => 'FR', 'en' => 'EN'] as $l => $label): ?>
                     <a class="lang-link<?= i18n_locale() === $l ? ' active' : '' ?>"
                         href="<?= url('lang?lang=' . $l) ?>"><?= $label ?></a>
                 <?php endforeach; ?>

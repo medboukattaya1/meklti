@@ -99,11 +99,32 @@
   "contact": {
     "title": "Contact",
     "lead": "A question? An invitation request? Write to us.",
+    "eyebrow": "Your message matters",
+    "details_title": "Get in touch",
+    "aside_title": "We’re listening",
+    "aside_copy": "Tell us about your question or idea. The Meklti team will get back to you soon.",
     "email_title": "Email",
     "address_title": "Address",
     "address": "Sfax, Tunisia",
     "support_title": "Support",
-    "support": "We reply within 24 business hours."
+    "support": "We reply within 24 business hours.",
+    "form_eyebrow": "Send us a note",
+    "form_title": "How can we help?",
+    "name": "Full name",
+    "email": "Email address",
+    "subject": "Subject",
+    "message": "Your message",
+    "send": "Send message",
+    "privacy_note": "We’ll use your details only to respond to your message.",
+    "success": "Your message was received. Thanks for getting in touch.",
+    "error": "We couldn’t save your message. Please try again.",
+    "validation": {
+      "required": "This field is required.",
+      "too_long": "This value is too long.",
+      "message_short": "Please enter a message of at least 10 characters.",
+      "message_long": "Your message must be 5000 characters or fewer.",
+      "fix_errors": "Check the fields below and try again."
+    }
   },
   "fields": {
     "full_name": "Full name",
@@ -135,6 +156,7 @@
     "public_url": "Public URL",
     "primary_color": "Primary color",
     "secondary_color": "Secondary color",
+    "background_color": "Background color",
     "menu_layout": "Menu layout",
     "page_language": "Public page language",
     "show_descriptions": "Show item descriptions",

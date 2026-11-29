@@ -90,6 +90,14 @@
 
 /* Appearance */
 .appearance-grid { display: grid; grid-template-columns: 1fr 300px; gap: 1.6rem; align-items: start; }
+.color-picker-row { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+.color-picker-row input[type="color"] { width: 3.2rem; height: 2.4rem; padding: .15rem; cursor: pointer; }
+.color-presets { display: flex; gap: .35rem; flex-wrap: wrap; }
+.color-preset {
+    width: 1.65rem; height: 1.65rem; border-radius: 50%; border: 2px solid #fff;
+    background: var(--swatch); box-shadow: 0 0 0 1px var(--border); cursor: pointer;
+}
+.color-preset:hover, .color-preset:focus-visible { transform: scale(1.12); outline: 2px solid var(--secondary); outline-offset: 1px; }
 .preview-phone {
     width: 230px; border-radius: 26px; border: 8px solid var(--primary); background: var(--bg);
     overflow: hidden; box-shadow: var(--shadow-lg); margin: 0 auto 1rem;

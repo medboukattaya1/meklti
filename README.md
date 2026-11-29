@@ -168,7 +168,7 @@ Apache/nginx rules will still resolve the routes; the base URL is auto-detected.
 
 ## Multilingual
 
-Interface languages: **French**, **English**, **Arabic (RTL)** — switchable via
+Interface languages: **Tunisian Arabic (RTL)** by default, with **French** and **English** available — switchable via
 the header selector, stored per user in the session/cookie. Translation files:
 `locales/{fr,en,ar}.json`. Each restaurant also chooses its public page language
 (Arabic pages render RTL with the Tajawal font).

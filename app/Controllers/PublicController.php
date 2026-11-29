@@ -37,7 +37,7 @@ class PublicController
             return;
         }
 
-        $lang = in_array($r['language'] ?? '', PAGE_LANGUAGES, true) ? $r['language'] : 'fr';
+        $lang = in_array($r['language'] ?? '', PAGE_LANGUAGES, true) ? $r['language'] : DEFAULT_LOCALE;
         // Public customer page renders in the restaurant's chosen language,
         // independent of the visitor's dashboard locale.
         $GLOBALS['__pub_locale_override'] = $lang;

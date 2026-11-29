@@ -84,6 +84,7 @@ class RestaurantService
             'language' => DEFAULT_LOCALE,
             'primaryColor' => '#173F35',
             'secondaryColor' => '#286B55',
+            'backgroundColor' => '#FFFDF8',
             'menuLayout' => 'cards',
             'showDescriptions' => true,
             'showUnavailable' => false,
@@ -123,6 +124,12 @@ class RestaurantService
         if (!$this->qr->exists($r['id'])) {
             $this->qr->generate($r);
         }
+    }
+
+    /** Regenerate the QR so it always contains the current public URL. */
+    public function qrRefresh(array $r): void
+    {
+        $this->qr->generate($r);
     }
 
     public function delete(string $id): bool

@@ -108,7 +108,12 @@ try {
             (new HomeController())->about();
             break;
         case $path === 'contact':
-            (new HomeController())->contact();
+            if ($method === 'POST') {
+                CsrfMiddleware::handle();
+                (new HomeController())->contactSubmit();
+            } else {
+                (new HomeController())->contact();
+            }
             break;
 
         case preg_match('#^r/([^/]+)$#', $path, $m) === 1:

@@ -14,7 +14,7 @@
     if (addBtn && itemModal) {
       var form = itemModal.querySelector("form");
       form.reset();
-      form.setAttribute("action", "dashboard/menu/item/add");
+      form.setAttribute("action", "/dashboard/menu/item/add");
       form.removeAttribute("data-edit-id");
       document.getElementById("itemModalTitle").textContent =
         document.querySelector('[data-modal="itemModal"]')
@@ -29,7 +29,7 @@
     var editCat = e.target.closest("[data-edit-category]");
     if (editCat && categoryModal) {
       var form2 = categoryModal.querySelector("form");
-      form2.setAttribute("action", "dashboard/menu/category/edit");
+      form2.setAttribute("action", "/dashboard/menu/category/edit");
       var idInp = form2.querySelector('input[name="id"]');
       if (!idInp) {
         idInp = document.createElement("input");
@@ -62,10 +62,10 @@
           delCat.getAttribute("data-name") +
           '" and all its items?',
         function () {
-          M.post("dashboard/menu/category/delete", {
+          M.post("/dashboard/menu/category/delete", {
             id: delCat.getAttribute("data-delete-category"),
           }).then(function (res) {
-            handle(res, "dashboard/menu");
+            handle(res, "/dashboard/menu");
           });
         },
       );
@@ -74,20 +74,20 @@
     var delItem = e.target.closest("[data-delete-item]");
     if (delItem) {
       confirmAction("Delete this item?", function () {
-        M.post("dashboard/menu/item/delete", {
+        M.post("/dashboard/menu/item/delete", {
           id: delItem.getAttribute("data-delete-item"),
         }).then(function (res) {
-          handle(res, "dashboard/menu");
+          handle(res, "/dashboard/menu");
         });
       });
       return;
     }
     var tog = e.target.closest("[data-toggle-item]");
     if (tog) {
-      M.post("dashboard/menu/item/toggle", {
+      M.post("/dashboard/menu/item/toggle", {
         id: tog.getAttribute("data-toggle-item"),
       }).then(function (res) {
-        handle(res, "dashboard/menu");
+        handle(res, "/dashboard/menu");
       });
     }
   });
@@ -95,7 +95,7 @@
   function fillItemModalFromCard(art) {
     var form = itemModal.querySelector("form");
     form.reset();
-    form.setAttribute("action", "dashboard/menu/item/edit");
+    form.setAttribute("action", "/dashboard/menu/item/edit");
     var idInp = form.querySelector('input[name="id"]');
     if (!idInp) {
       idInp = document.createElement("input");
@@ -174,7 +174,7 @@
           return r.json();
         })
         .then(function (res) {
-          handle(res, "dashboard/menu");
+          handle(res, "/dashboard/menu");
         })
         .catch(function () {
           M.toast("error", "Network error");
@@ -231,7 +231,7 @@
   document.querySelectorAll(".menu-columns > .menu-cat").forEach(function (el) {
     el.setAttribute("draggable", "true");
   });
-  enableDrag(".menu-columns", ".menu-cat", "dashboard/menu/category/reorder");
+  enableDrag(".menu-columns", ".menu-cat", "/dashboard/menu/category/reorder");
   document.querySelectorAll(".menu-items").forEach(function (c) {
     c.addEventListener("dragstart", function (e) {
       var el = e.target.closest(".menu-item");
@@ -269,7 +269,7 @@
         },
       );
       dragged = null;
-      M.post("dashboard/menu/item/reorder", { ids: ids }).then(function (res) {
+      M.post("/dashboard/menu/item/reorder", { ids: ids }).then(function (res) {
         if (res && res.success) M.toast("success", "✓");
         else M.toast("error", "Reorder failed");
       });

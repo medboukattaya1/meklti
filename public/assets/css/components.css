@@ -124,6 +124,22 @@
   color: var(--primary);
 }
 
+/* Locale-specific brand logo image (e.g. logo-en.svg) */
+.brand-logo {
+  height: 40px;
+  width: auto;
+  max-width: 220px;
+  object-fit: contain;
+  flex: none;
+}
+.brand-logo-light {
+  /* Used on dark backgrounds; invert the dark-green logo to white */
+  filter: brightness(0) invert(1);
+}
+@media (max-width: 640px) {
+  .brand-logo { height: 32px; max-width: 170px; }
+}
+
 /* Language switch */
 .lang-switch {
   display: inline-flex;

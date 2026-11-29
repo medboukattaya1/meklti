@@ -28,8 +28,12 @@ $stepTitles = [1 => t('onb.step1'), 2 => t('onb.step2'), 3 => t('onb.step3'), 4 
     <div class="onb-shell">
         <header class="onb-header">
             <a class="dash-brand" href="<?= url('') ?>">
-                <span class="brand-mark">م</span>
-                <span class="brand-name"><?= e(APP_NAME) ?></span>
+                <?php if (brand_logo()): ?>
+                    <img class="brand-logo brand-logo-light" src="<?= e(brand_logo()) ?>" alt="<?= e(APP_NAME) ?>">
+                <?php else: ?>
+                    <span class="brand-mark">م</span>
+                    <span class="brand-name"><?= e(APP_NAME) ?></span>
+                <?php endif; ?>
             </a>
             <div class="lang-switch">
                 <?php foreach (['fr' => 'FR', 'en' => 'EN', 'ar' => 'ع'] as $l => $label): ?>
@@ -53,6 +57,7 @@ $stepTitles = [1 => t('onb.step1'), 2 => t('onb.step2'), 3 => t('onb.step3'), 4 
         </main>
     </div>
     <script src="<?= asset('js/main.js') ?>" defer></script>
+    <script src="<?= asset('js/dashboard.js') ?>" defer></script>
 </body>
 
 </html>

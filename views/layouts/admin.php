@@ -35,8 +35,12 @@ $nav = [
     <div class="dash-shell">
         <aside class="dash-sidebar" id="sidebar">
             <a class="dash-brand" href="<?= url('admin') ?>">
-                <span class="brand-mark">م</span>
-                <span class="brand-name"><?= e(APP_NAME) ?> · <?= e(t('admin.panel')) ?></span>
+                <?php if (brand_logo()): ?>
+                    <img class="brand-logo brand-logo-light" src="<?= e(brand_logo()) ?>" alt="<?= e(APP_NAME) ?>">
+                <?php else: ?>
+                    <span class="brand-mark">م</span>
+                    <span class="brand-name"><?= e(APP_NAME) ?> · <?= e(t('admin.panel')) ?></span>
+                <?php endif; ?>
             </a>
             <nav class="dash-nav">
                 <?php foreach ($nav as $item):

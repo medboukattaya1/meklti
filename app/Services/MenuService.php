@@ -32,7 +32,7 @@ class MenuService
         return ($c && ($c['restaurantId'] ?? '') === $restaurantId) ? $c : null;
     }
 
-    public function addCategory(string $restaurantId, string $name): array
+    public function addCategory(string $restaurantId, string $name): ?array
     {
         $order = count($this->categories($restaurantId));
         $c = [
@@ -43,8 +43,7 @@ class MenuService
             'active' => true,
             'createdAt' => gmdate('c'),
         ];
-        $this->categories->insert($c);
-        return $c;
+        return $this->categories->insert($c) ? $c : null;
     }
 
     public function updateCategory(string $id, array $changes): bool

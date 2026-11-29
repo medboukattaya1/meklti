@@ -18,6 +18,19 @@
                     </div>
                 </div>
                 <div class="field">
+                    <label for="backgroundColor"><?= e(t('fields.background_color')) ?></label>
+                    <div class="color-picker-row">
+                        <input type="color" id="backgroundColor" name="backgroundColor"
+                            value="<?= e($r['backgroundColor'] ?? '#FFFDF8') ?>">
+                        <div class="color-presets" aria-label="<?= e(t('fields.background_color')) ?>">
+                            <?php foreach (['#FFFDF8', '#F7FAF8', '#F5F7FA', '#FFF7ED', '#F4F0FF', '#FFF1F2', '#F0FDFA', '#FFFBEB'] as $color): ?>
+                                <button type="button" class="color-preset" data-background-color="<?= e($color) ?>"
+                                    style="--swatch: <?= e($color) ?>" aria-label="<?= e($color) ?>"></button>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+                </div>
+                <div class="field">
                     <label for="menuLayout"><?= e(t('fields.menu_layout')) ?></label>
                     <select id="menuLayout" name="menuLayout">
                         <option value="cards" <?= ($r['menuLayout'] ?? 'cards') === 'cards' ? ' selected' : '' ?>>
@@ -29,8 +42,8 @@
                 <div class="field">
                     <label for="language"><?= e(t('fields.page_language')) ?></label>
                     <select id="language" name="language">
-                        <?php foreach (['fr' => 'Français', 'en' => 'English', 'ar' => 'العربية'] as $l => $label): ?>
-                            <option value="<?= e($l) ?>" <?= ($r['language'] ?? 'fr') === $l ? ' selected' : '' ?>>
+                        <?php foreach (['ar' => 'AR', 'fr' => 'FR', 'en' => 'EN'] as $l => $label): ?>
+                            <option value="<?= e($l) ?>" <?= ($r['language'] ?? DEFAULT_LOCALE) === $l ? ' selected' : '' ?>>
                                 <?= e($label) ?></option>
                         <?php endforeach; ?>
                     </select>
@@ -58,7 +71,8 @@
                 <button type="submit" class="btn btn-primary"><?= e(t('dash.save')) ?></button>
             </div>
             <div class="appearance-preview" id="appearancePreview" data-base="<?= url('') ?>">
-                <div class="preview-phone">
+                <div class="preview-phone" id="previewPhone"
+                    style="background: <?= e($r['backgroundColor'] ?? '#FFFDF8') ?>">
                     <div class="preview-cover" id="prevCover"
                         style="background: <?= e($r['primaryColor'] ?? '#173F35') ?>"></div>
                     <div class="preview-logo" id="prevLogo"

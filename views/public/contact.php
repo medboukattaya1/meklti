@@ -1,23 +1,96 @@
-<article class="page-static">
-    <div class="container narrow">
-        <h1><?= e(t('contact.title')) ?></h1>
-        <p class="lead"><?= e(t('contact.lead')) ?></p>
-        <div class="contact-cards">
-            <div class="feature-card">
-                <span class="feature-icon">✉️</span>
-                <h3><?= e(t('contact.email_title')) ?></h3>
-                <p><a href="mailto:contact@meklti.com">contact@meklti.com</a></p>
-            </div>
-            <div class="feature-card">
-                <span class="feature-icon">📍</span>
-                <h3><?= e(t('contact.address_title')) ?></h3>
-                <p><?= e(t('contact.address')) ?></p>
-            </div>
-            <div class="feature-card">
-                <span class="feature-icon">💬</span>
-                <h3><?= e(t('contact.support_title')) ?></h3>
-                <p><?= e(t('contact.support')) ?></p>
-            </div>
+<?php
+$form = $form ?? [];
+$errors = $errors ?? [];
+$field = static fn(string $name): string => e((string) ($form[$name] ?? ''));
+?>
+<main class="contact-page page-static">
+    <div class="container">
+        <header class="contact-heading">
+            <span class="hero-badge"><?= e(t('contact.eyebrow')) ?></span>
+            <h1><?= e(t('contact.title')) ?></h1>
+            <p class="lead"><?= e(t('contact.lead')) ?></p>
+        </header>
+
+        <div class="contact-layout">
+            <aside class="contact-aside" aria-label="<?= e(t('contact.details_title')) ?>">
+                <p class="contact-aside-label"><?= e(t('contact.details_title')) ?></p>
+                <h2><?= e(t('contact.aside_title')) ?></h2>
+                <p><?= e(t('contact.aside_copy')) ?></p>
+
+                <div class="contact-detail">
+                    <span class="contact-detail-mark" aria-hidden="true">@</span>
+                    <div>
+                        <h3><?= e(t('contact.email_title')) ?></h3>
+                        <a href="mailto:contact@meklti.com">contact@meklti.com</a>
+                    </div>
+                </div>
+                <div class="contact-detail">
+                    <span class="contact-detail-mark" aria-hidden="true">⌖</span>
+                    <div>
+                        <h3><?= e(t('contact.address_title')) ?></h3>
+                        <p><?= e(t('contact.address')) ?></p>
+                    </div>
+                </div>
+                <div class="contact-detail">
+                    <span class="contact-detail-mark" aria-hidden="true">↗</span>
+                    <div>
+                        <h3><?= e(t('contact.support_title')) ?></h3>
+                        <p><?= e(t('contact.support')) ?></p>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="contact-form-panel" aria-labelledby="contactFormTitle">
+                <div class="contact-form-heading">
+                    <p><?= e(t('contact.form_eyebrow')) ?></p>
+                    <h2 id="contactFormTitle"><?= e(t('contact.form_title')) ?></h2>
+                </div>
+
+                <?php if ($errors): ?>
+                    <div class="contact-error-summary" role="alert" aria-labelledby="contactErrorTitle" tabindex="-1">
+                        <h3 id="contactErrorTitle"><?= e(t('contact.validation.fix_errors')) ?></h3>
+                        <ul>
+                            <?php foreach ($errors as $name => $error): ?>
+                                <li><a href="#contact-<?= e($name) ?>"><?= e($error) ?></a></li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div>
+                <?php endif; ?>
+
+                <form class="form contact-form" action="<?= url('contact') ?>" method="post">
+                    <?= csrf_field() ?>
+                    <div class="field-row">
+                        <div class="field<?= isset($errors['name']) ? ' has-error' : '' ?>">
+                            <label for="contact-name"><?= e(t('contact.name')) ?> <span aria-hidden="true">*</span></label>
+                            <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="120" required
+                                value="<?= $field('name') ?>"<?= isset($errors['name']) ? ' aria-invalid="true" aria-describedby="contact-name-error"' : '' ?>>
+                            <?php if (isset($errors['name'])): ?><p class="field-error" id="contact-name-error"><?= e($errors['name']) ?></p><?php endif; ?>
+                        </div>
+                        <div class="field<?= isset($errors['email']) ? ' has-error' : '' ?>">
+                            <label for="contact-email"><?= e(t('contact.email')) ?> <span aria-hidden="true">*</span></label>
+                            <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" dir="ltr" required
+                                value="<?= $field('email') ?>"<?= isset($errors['email']) ? ' aria-invalid="true" aria-describedby="contact-email-error"' : '' ?>>
+                            <?php if (isset($errors['email'])): ?><p class="field-error" id="contact-email-error"><?= e($errors['email']) ?></p><?php endif; ?>
+                        </div>
+                    </div>
+                    <div class="field<?= isset($errors['subject']) ? ' has-error' : '' ?>">
+                        <label for="contact-subject"><?= e(t('contact.subject')) ?> <span aria-hidden="true">*</span></label>
+                        <input id="contact-subject" name="subject" type="text" maxlength="160" required
+                            value="<?= $field('subject') ?>"<?= isset($errors['subject']) ? ' aria-invalid="true" aria-describedby="contact-subject-error"' : '' ?>>
+                        <?php if (isset($errors['subject'])): ?><p class="field-error" id="contact-subject-error"><?= e($errors['subject']) ?></p><?php endif; ?>
+                    </div>
+                    <div class="field<?= isset($errors['message']) ? ' has-error' : '' ?>">
+                        <label for="contact-message"><?= e(t('contact.message')) ?> <span aria-hidden="true">*</span></label>
+                        <textarea id="contact-message" name="message" rows="6" maxlength="5000" required
+                            <?= isset($errors['message']) ? 'aria-invalid="true" aria-describedby="contact-message-error"' : '' ?>><?= $field('message') ?></textarea>
+                        <?php if (isset($errors['message'])): ?><p class="field-error" id="contact-message-error"><?= e($errors['message']) ?></p><?php endif; ?>
+                    </div>
+                    <p class="contact-privacy-note"><?= e(t('contact.privacy_note')) ?></p>
+                    <button class="btn btn-primary btn-lg contact-submit" type="submit">
+                        <?= e(t('contact.send')) ?><span aria-hidden="true">→</span>
+                    </button>
+                </form>
+            </section>
         </div>
     </div>
-</article>
+</main>

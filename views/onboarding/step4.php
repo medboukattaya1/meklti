@@ -1,10 +1,15 @@
-<?php $hours = $r['openingHours'] ?? []; ?>
+<?php
+$hours = $r['openingHours'] ?? [];
+// A new restaurant has no saved schedule yet. Start with editable defaults so
+// the first hours can be entered without requiring an extra enable click.
+$firstHoursSetup = empty($hours);
+?>
 <form method="post" action="<?= url('onboarding/save/4') ?>" class="form">
     <?= csrf_field() ?>
     <p class="muted"><?= e(t('hours.help')) ?></p>
     <div class="hours-editor">
         <?php foreach (WEEKDAYS as $day):
-            $d = $hours[$day] ?? ['enabled' => false, 'slots' => []]; ?>
+            $d = $hours[$day] ?? ['enabled' => $firstHoursSetup, 'slots' => []]; ?>
             <fieldset class="hours-day" data-day="<?= e($day) ?>">
                 <legend>
                     <label class="check-field inline">

@@ -94,7 +94,11 @@ class QREncoder
         $paths = '';
         foreach ($matrix as $y => $row) {
             foreach ($row as $x => $v) {
-                if ($v) $paths .= "M{$x},{$y}h1v1h-1z";
+                if ($v) {
+                    $px = $x + $margin;
+                    $py = $y + $margin;
+                    $paths .= "M{$px},{$py}h1v1h-1z";
+                }
             }
         }
         return '<?xml version="1.0" encoding="UTF-8"?>' . "\n"
@@ -180,14 +184,17 @@ class QREncoder
     private function rsComputeDivisor(int $degree): array
     {
         $result = array_fill(0, $degree, 0);
-        $result[0] = 1; // start with x^0
+        // Coefficients are stored highest-to-lowest, excluding the leading
+        // x^degree coefficient (which is always 1).
+        $result[$degree - 1] = 1;
         $root = 1;
         for ($i = 0; $i < $degree; $i++) {
-            // multiply by (x - α^i)
-            for ($j = $i; $j > 0; $j--) {
-                $result[$j] = $this->gfMul($result[$j] ?? 0, $root) ^ ($result[$j - 1] ?? 0);
+            for ($j = 0; $j < $degree; $j++) {
+                $result[$j] = $this->gfMul($result[$j], $root);
+                if ($j + 1 < $degree) {
+                    $result[$j] ^= $result[$j + 1];
+                }
             }
-            $result[0] = $this->gfMul($result[0] ?? 0, $root);
             $root = $this->gfMul($root, 0x02);
         }
         return $result;

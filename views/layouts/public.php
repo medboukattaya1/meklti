@@ -25,6 +25,9 @@ $dir = $lang === 'ar' ? 'rtl' : 'ltr';
             --r-secondary:
                 <?= e($r['secondaryColor'] ?? '#286B55') ?>
             ;
+            --r-background:
+                <?= e($r['backgroundColor'] ?? '#FFFDF8') ?>
+            ;
         }
     </style>
 </head>

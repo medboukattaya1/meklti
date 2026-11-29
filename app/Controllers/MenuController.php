@@ -59,6 +59,15 @@ class MenuController
             return;
         }
         $cat = $this->menu->addCategory($r['id'], $name);
+        if (!$cat) {
+            $message = t('dash.error');
+            if ($this->wantsJson()) {
+                ResponseHelper::error($message, 500);
+            }
+            flash('error', $message);
+            redirect('dashboard/menu');
+            return;
+        }
         if ($this->wantsJson()) {
             ResponseHelper::ok(['category' => $cat], t('dash.saved'));
         } else {

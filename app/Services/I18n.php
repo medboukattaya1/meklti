@@ -74,6 +74,18 @@ function i18n_lookup(string $key): ?string
     return null;
 }
 
+/** Brand logo image for the active locale ('' = no image, fall back to text mark). */
+function brand_logo(): string
+{
+    $locale = i18n_locale();
+    foreach (['svg', 'png', 'webp', 'jpg'] as $ext) {
+        $file = PUBLIC_PATH . '/assets/images/logo-' . $locale . '.' . $ext;
+        if (is_file($file))
+            return asset('images/logo-' . $locale . '.' . $ext);
+    }
+    return '';
+}
+
 function i18n_dir(): string
 {
     return i18n_locale() === 'ar' ? 'rtl' : 'ltr';

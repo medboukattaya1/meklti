@@ -29,9 +29,19 @@
         body.set(k, data[k]);
       }
     });
-    return fetch(path, {
+    // Dashboard scripts can be loaded from nested routes. Normalize route
+    // names before submitting so `/dashboard/menu` does not become
+    // `/dashboard/dashboard/menu/...`.
+    var requestPath = String(path || "");
+    if (!/^(?:[a-z]+:)?\/\//i.test(requestPath) && requestPath.charAt(0) !== "/") {
+      requestPath = "/" + requestPath;
+    }
+    return fetch(requestPath, {
       method: "POST",
-      headers: { "X-Requested-With": "XMLHttpRequest" },
+      headers: {
+        "X-Requested-With": "XMLHttpRequest",
+        "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+      },
       body: body.toString(),
       credentials: "same-origin",
     }).then(function (r) {

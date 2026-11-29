@@ -1,8 +1,12 @@
 <div class="auth-wrap">
     <div class="auth-card">
         <a class="brand auth-brand" href="<?= url('') ?>">
-            <span class="brand-mark">م</span>
-            <span class="brand-name"><?= e(APP_NAME) ?></span>
+            <?php if (brand_logo()): ?>
+                <img class="brand-logo" src="<?= e(brand_logo()) ?>" alt="<?= e(APP_NAME) ?>">
+            <?php else: ?>
+                <span class="brand-mark">م</span>
+                <span class="brand-name"><?= e(APP_NAME) ?></span>
+            <?php endif; ?>
         </a>
         <h1><?= e(t('auth.register')) ?></h1>
         <?php if (!empty($invitation['restaurantName'])): ?>

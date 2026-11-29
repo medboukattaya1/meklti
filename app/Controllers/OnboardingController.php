@@ -243,7 +243,7 @@ class OnboardingController
 
     private function step6(array $r): void
     {
-        $this->restaurants->qrEnsure($r);
+        $this->restaurants->qrRefresh($r);
         View::render('onboarding/step6', [
             'title' => t('onb.step6'),
             'r' => $r,
@@ -261,7 +261,7 @@ class OnboardingController
             'onboardingStep' => 6,
             'published' => true,
         ]);
-        $this->restaurants->qrEnsure(array_merge($r, ['onboardingComplete' => true]));
+        $this->restaurants->qrRefresh(array_merge($r, ['onboardingComplete' => true]));
         flash('success', t('onb.finished'));
         redirect('dashboard');
     }

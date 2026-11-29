@@ -25,6 +25,7 @@ class RestaurantController
     public function dashboard(): void
     {
         $r = $this->myRestaurant();
+        $this->restaurants->qrRefresh($r);
         $cats = $this->menu->categories($r['id']);
         $items = $this->menu->items($r['id']);
         $completion = $this->restaurants->completion($r);
@@ -163,7 +164,7 @@ class RestaurantController
     public function qrPage(): void
     {
         $r = $this->myRestaurant();
-        $this->restaurants->qrEnsure($r);
+        $this->restaurants->qrRefresh($r);
         View::render('dashboard/qr', [
             'title' => t('nav.qr'),
             'r' => $r,
@@ -185,15 +186,17 @@ class RestaurantController
         $r = $this->myRestaurant();
         $primary = trim((string) ($_POST['primaryColor'] ?? ''));
         $secondary = trim((string) ($_POST['secondaryColor'] ?? ''));
+        $background = trim((string) ($_POST['backgroundColor'] ?? ''));
         $layout = (string) ($_POST['menuLayout'] ?? 'cards');
-        $lang = (string) ($_POST['language'] ?? 'fr');
+        $lang = (string) ($_POST['language'] ?? DEFAULT_LOCALE);
         $upload = new UploadService();
 
         $changes = [
             'primaryColor' => preg_match('/^#[0-9a-fA-F]{6}$/', $primary) ? $primary : '#173F35',
             'secondaryColor' => preg_match('/^#[0-9a-fA-F]{6}$/', $secondary) ? $secondary : '#286B55',
+            'backgroundColor' => preg_match('/^#[0-9a-fA-F]{6}$/', $background) ? $background : '#FFFDF8',
             'menuLayout' => in_array($layout, MENUS_LAYOUTS, true) ? $layout : 'cards',
-            'language' => in_array($lang, PAGE_LANGUAGES, true) ? $lang : 'fr',
+            'language' => in_array($lang, PAGE_LANGUAGES, true) ? $lang : DEFAULT_LOCALE,
             'showDescriptions' => !empty($_POST['showDescriptions']),
             'showUnavailable' => !empty($_POST['showUnavailable']),
         ];

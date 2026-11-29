@@ -20,7 +20,7 @@ class QRController
     public function downloadPng(): void
     {
         $r = $this->mine();
-        $this->restaurants->qrEnsure($r);
+        $this->restaurants->qrRefresh($r);
         $file = (new QRCodeService())->pathFor($r['id']);
         header('Content-Type: image/png');
         header('Content-Disposition: attachment; filename="meklti-qr-' . $r['slug'] . '.png"');

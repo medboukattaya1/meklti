@@ -4,7 +4,7 @@ define('APP_NAME_AR', 'ماكلتي');
 define('APP_TAGLINE', 'Your restaurant, one scan away.');
 define('APP_VERSION', '1.0.0');
 
-define('DEFAULT_LOCALE', 'fr');
+define('DEFAULT_LOCALE', 'ar');
 define('APP_TIMEZONE', 'Africa/Tunis');
 define('DEFAULT_CURRENCY', 'TND');
 

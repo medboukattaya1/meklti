@@ -30,8 +30,12 @@ $nav = dashboard_nav('');
     <div class="dash-shell">
         <aside class="dash-sidebar" id="sidebar">
             <a class="dash-brand" href="<?= url('dashboard') ?>">
-                <span class="brand-mark">م</span>
-                <span class="brand-name"><?= e(APP_NAME) ?></span>
+                <?php if (brand_logo()): ?>
+                    <img class="brand-logo brand-logo-light" src="<?= e(brand_logo()) ?>" alt="<?= e(APP_NAME) ?>">
+                <?php else: ?>
+                    <span class="brand-mark">م</span>
+                    <span class="brand-name"><?= e(APP_NAME) ?></span>
+                <?php endif; ?>
             </a>
             <nav class="dash-nav">
                 <?php foreach ($nav as $item):
@@ -76,6 +80,9 @@ $nav = dashboard_nav('');
     <script src="<?= asset('js/main.js') ?>" defer></script>
     <script src="<?= asset('js/notifications.js') ?>" defer></script>
     <script src="<?= asset('js/dashboard.js') ?>" defer></script>
+    <?php if ($__path === 'dashboard/menu'): ?>
+        <script src="<?= asset('js/menu.js') ?>" defer></script>
+    <?php endif; ?>
 </body>
 
 </html>

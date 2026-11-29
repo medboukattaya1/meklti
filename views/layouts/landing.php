@@ -19,10 +19,15 @@
 </head>
 
 <body class="landing<?= i18n_dir() === 'rtl' ? ' rtl' : '' ?>">
-    <div id="toasts" class="toasts" aria-live="polite"></div>
-    <?php View::partial('partials/landing_header'); ?>
+    <?php $__flash = flash(); ?>
+    <div id="toasts" class="toasts" aria-live="polite" aria-atomic="true">
+        <?php if ($__flash): ?>
+            <div class="toast toast-<?= e($__flash['type']) ?>" role="status"><?= e($__flash['message']) ?></div>
+        <?php endif; ?>
+    </div>
+    <?= View::partial('partials/landing_header'); ?>
     <?= $content ?>
-    <?php View::partial('partials/footer'); ?>
+    <?= View::partial('partials/footer'); ?>
     <script src="<?= asset('js/main.js') ?>" defer></script>
     <script src="<?= asset('js/notifications.js') ?>" defer></script>
 </body>
