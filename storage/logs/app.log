@@ -1,3 +1,0 @@
-[2026-11-29T20:49:35+00:00] test-write
-[2026-11-29T20:55:49+00:00] DB connection failed: SQLSTATE[HY000] [2002] php_network_getaddresses: getaddrinfo for invalid-host-name failed: Name or service not known
-[2026-11-29T20:55:59+00:00] DB connection failed: SQLSTATE[HY000] [2002] php_network_getaddresses: getaddrinfo for invalid-host-name failed: Name or service not known

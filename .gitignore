@@ -1,0 +1,14 @@
+# Runtime files — never tracked (they differ between local and server)
+storage/logs/
+storage/*.json
+
+# Generated/ uploaded content (created at runtime on each server)
+public/uploads/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Local env files
+.env
+*.local.php

@@ -280,14 +280,10 @@ try {
             View::render('public/404', ['title' => '404'], 'layouts/main.php');
     }
 } catch (Throwable $e) {
-    $msg = $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine();
-    if (class_exists('Database'))
-        Database::log($msg);           // persistent file log: storage/logs/app.log
-    else
-        error_log('[meklti] ' . $msg);
+    error_log('[meklti] ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());
     if (AuthMiddleware::wantsJson()) {
         ResponseHelper::error('Server error', 500);
     }
     http_response_code(500);
-    View::render('public/500', ['title' => 'Error', 'e' => $e], 'layouts/main.php');
+    View::render('public/500', ['title' => 'Error'], 'layouts/main.php');
 }
