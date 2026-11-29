@@ -5,7 +5,7 @@
             <h1 class="hero-title"><?= e(t('hero.title')) ?></h1>
             <p class="hero-desc"><?= e(t('hero.desc')) ?></p>
             <div class="hero-actions">
-                <a class="btn btn-primary btn-lg" href="<?= url('login') ?>"><?= e(t('hero.cta_primary')) ?></a>
+                <a class="btn btn-primary btn-lg" href="<?= url('contact') ?>"><?= e(t('hero.cta_primary')) ?></a>
                 <a class="btn btn-outline btn-lg" href="#how"><?= e(t('hero.cta_secondary')) ?></a>
             </div>
             <ul class="hero-points">
@@ -115,7 +115,7 @@
                     <li><?= e(t('pricing.p4')) ?></li>
                     <li><?= e(t('pricing.p5')) ?></li>
                 </ul>
-                <a class="btn btn-primary btn-lg" href="<?= url('login') ?>"><?= e(t('hero.cta_primary')) ?></a>
+                <a class="btn btn-primary btn-lg" href="<?= url('contact') ?>"><?= e(t('hero.cta_primary')) ?></a>
             </article>
             <article class="pricing-card pricing-card--featured">
                 <span class="pricing-badge"><?= e(t('pricing.annual_badge')) ?></span>
@@ -131,7 +131,7 @@
                     <li><?= e(t('pricing.a4')) ?></li>
                     <li><?= e(t('pricing.a5')) ?></li>
                 </ul>
-                <a class="btn btn-primary btn-lg" href="<?= url('login') ?>"><?= e(t('hero.cta_primary')) ?></a>
+                <a class="btn btn-primary btn-lg" href="<?= url('contact') ?>"><?= e(t('hero.cta_primary')) ?></a>
             </article>
         </div>
         <p class="pricing-note"><?= e(t('pricing.note')) ?></p>
@@ -142,6 +142,6 @@
     <div class="container cta-inner">
         <h2><?= e(t('cta.title')) ?></h2>
         <p><?= e(t('cta.desc')) ?></p>
-        <a class="btn btn-light btn-lg" href="<?= url('login') ?>"><?= e(t('hero.cta_primary')) ?></a>
+        <a class="btn btn-light btn-lg" href="<?= url('contact') ?>"><?= e(t('hero.cta_primary')) ?></a>
     </div>
 </section>
