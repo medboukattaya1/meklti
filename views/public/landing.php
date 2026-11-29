@@ -101,21 +101,40 @@
             <h2><?= e(t('pricing.title')) ?></h2>
             <p><?= e(t('pricing.subtitle')) ?></p>
         </div>
-        <div class="pricing-card">
-            <div class="price-tag">
-                <span class="price-amount">0<sup>DT</sup></span>
-                <span class="price-period"><?= e(t('pricing.free_period')) ?></span>
-            </div>
-            <h3><?= e(t('pricing.free_name')) ?></h3>
-            <ul class="pricing-list">
-                <li><?= e(t('pricing.p1')) ?></li>
-                <li><?= e(t('pricing.p2')) ?></li>
-                <li><?= e(t('pricing.p3')) ?></li>
-                <li><?= e(t('pricing.p4')) ?></li>
-            </ul>
-            <a class="btn btn-primary btn-lg" href="<?= url('login') ?>"><?= e(t('hero.cta_primary')) ?></a>
-            <p class="pricing-note"><?= e(t('pricing.note')) ?></p>
+        <div class="pricing-grid">
+            <article class="pricing-card">
+                <div class="price-tag">
+                    <span class="price-amount">0<sup>DT</sup></span>
+                    <span class="price-period"><?= e(t('pricing.free_period')) ?></span>
+                </div>
+                <h3><?= e(t('pricing.free_name')) ?></h3>
+                <ul class="pricing-list">
+                    <li><?= e(t('pricing.p1')) ?></li>
+                    <li><?= e(t('pricing.p2')) ?></li>
+                    <li><?= e(t('pricing.p3')) ?></li>
+                    <li><?= e(t('pricing.p4')) ?></li>
+                    <li><?= e(t('pricing.p5')) ?></li>
+                </ul>
+                <a class="btn btn-primary btn-lg" href="<?= url('login') ?>"><?= e(t('hero.cta_primary')) ?></a>
+            </article>
+            <article class="pricing-card pricing-card--featured">
+                <span class="pricing-badge"><?= e(t('pricing.annual_badge')) ?></span>
+                <div class="price-tag">
+                    <span class="price-amount">100<sup>DT</sup></span>
+                    <span class="price-period"><?= e(t('pricing.annual_period')) ?></span>
+                </div>
+                <h3><?= e(t('pricing.annual_name')) ?></h3>
+                <ul class="pricing-list">
+                    <li><?= e(t('pricing.a1')) ?></li>
+                    <li><?= e(t('pricing.a2')) ?></li>
+                    <li><?= e(t('pricing.a3')) ?></li>
+                    <li><?= e(t('pricing.a4')) ?></li>
+                    <li><?= e(t('pricing.a5')) ?></li>
+                </ul>
+                <a class="btn btn-primary btn-lg" href="<?= url('login') ?>"><?= e(t('hero.cta_primary')) ?></a>
+            </article>
         </div>
+        <p class="pricing-note"><?= e(t('pricing.note')) ?></p>
     </div>
 </section>
 

@@ -93,20 +93,38 @@
 .step-card p { color: var(--text-2); font-size: .9rem; margin: 0; }
 
 /* Pricing */
+.pricing-grid {
+    display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-top: 1rem; align-items: start;
+}
 .pricing-card {
-    max-width: 430px; margin: 0 auto; background: #fff; border: 1.5px solid var(--border);
+    max-width: none; margin: 0; background: #fff; border: 1.5px solid var(--border);
     border-radius: 20px; padding: 2.2rem; text-align: center; box-shadow: var(--shadow-lg); position: relative;
 }
 .pricing-card::before {
     content: ''; position: absolute; inset: -6px; border-radius: 24px;
     background: linear-gradient(140deg, rgba(233,154,70,.16), transparent 40%); z-index: -1;
 }
+.pricing-card--featured {
+    border-color: var(--primary);
+}
+.pricing-card--featured::before {
+    background: linear-gradient(140deg, rgba(40,107,85,.18), transparent 40%);
+}
+.pricing-badge {
+    position: absolute; top: -12px; inset-inline-start: 50%; translate: -50% 0;
+    background: var(--primary); color: #fff; font-size: .75rem; font-weight: 800; letter-spacing: .05em;
+    text-transform: uppercase; padding: .25rem .85rem; border-radius: 999px;
+}
 .price-amount { font-size: 3.2rem; font-weight: 800; color: var(--primary); line-height: 1; }
 .price-amount sup { font-size: 1.3rem; color: var(--text-2); }
 .price-period { display: block; color: var(--text-2); font-size: .9rem; margin-top: .3rem; }
 .pricing-list { list-style: none; margin: 1.4rem 0 1.6rem; padding: 0; text-align: start; display: grid; gap: .55rem; font-size: .93rem; }
 .pricing-list li::before { content: '✓'; color: var(--secondary); font-weight: 800; margin-inline-end: .55rem; }
-.pricing-note { color: var(--text-2); font-size: .82rem; margin: .9rem 0 0; }
+.pricing-note { color: var(--text-2); font-size: .82rem; margin: 1.2rem 0 0; text-align: center; }
+
+@media (min-width: 700px) {
+    .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+}
 
 /* CTA */
 .section-cta { background: var(--primary); color: #fff; }
