@@ -5,8 +5,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="<?= e(APP_TAGLINE) ?>">
-    <title><?= e($title ?? APP_NAME) ?></title>
+    <meta name="description" content="Créez votre menu digital pour restaurant en Tunisie. Générez votre QR code, partagez votre carte en ligne et permettez à vos clients de consulter votre menu facilement.">
+    <meta name="keywords" content="menu digital tunisie, menu QR code, restaurant tunisie, carte restaurant en ligne">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://meklti.tn/">
+
+    <meta property="og:title" content="Meklti - Votre Menu Digital">
+    <meta property="og:description" content="Créez votre menu digital et simplifiez l'expérience de vos clients.">
+    <meta property="og:url" content="https://meklti.tn/">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://meklti.tn/assets/images/og-image.jpg">
+
+    <title>Meklti - Menu Digital QR Code pour Restaurants en Tunisie</title>
     <link rel="icon" href="<?= asset('images/favicon.svg') ?>" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
