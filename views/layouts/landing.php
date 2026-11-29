@@ -26,6 +26,17 @@
     <link rel="stylesheet" href="<?= asset('css/main.css') ?>">
     <link rel="stylesheet" href="<?= asset('css/components.css') ?>">
     <link rel="stylesheet" href="<?= asset('css/landing.css') ?>">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Meklti",
+  "url": "https://meklti.tn/",
+  "description": "Digital menu and QR code solutions for restaurants in Tunisia.",
+  "logo": "https://meklti.tn/public/assets/images/logo-fr.png"
+}
+</script>
 </head>
 
 <body class="landing<?= i18n_dir() === 'rtl' ? ' rtl' : '' ?>">
