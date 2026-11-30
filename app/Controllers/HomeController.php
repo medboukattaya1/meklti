@@ -12,6 +12,22 @@ class HomeController
         View::render('public/about', ['title' => t('about.title')], 'layouts/landing.php');
     }
 
+    /** Forward the contact form by email to the platform inbox. */
+    private function sendContactEmail(array $form): array
+    {
+        $subject = '[Meklti Contact] ' . ($form['subject'] !== '' ? $form['subject'] : '(sans objet)');
+        $esc = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
+        $html = '<p><strong>Nom :</strong> ' . $esc($form['name']) . '<br>'
+            . '<strong>Email :</strong> ' . $esc($form['email']) . '<br>'
+            . '<strong>Objet :</strong> ' . $esc($form['subject']) . '</p>'
+            . '<hr><p>' . nl2br($esc($form['message'])) . '</p>'
+            . '<p style="color:#888;font-size:12px">Envoyé depuis le formulaire de contact meklti.tn — '
+            . $esc(gmdate('Y-m-d H:i')) . ' UTC</p>';
+        $text = "Nom : {$form['name']}\nEmail : {$form['email']}\nObjet : {$form['subject']}\n\n{$form['message']}";
+
+        return (new Mailer())->send(CONTACT_TO, $subject, $html, $text, $form['email']);
+    }
+
     public function contact(): void
     {
         $form = $_SESSION['contact_form'] ?? [];
@@ -54,6 +70,13 @@ class HomeController
             $errors['message'] = t('contact.validation.message_long');
         }
 
+        // Spam protection: hidden honeypot + arithmetic captcha.
+        if (trim((string) ($_POST['website'] ?? '')) !== '') {
+            $errors['captcha'] = t('contact.validation.captcha'); // bot — fail silently
+        } elseif (!captcha_verify((string) ($_POST['captcha'] ?? ''), (string) ($_POST['captcha_hash'] ?? ''))) {
+            $errors['captcha'] = t('contact.validation.captcha');
+        }
+
         if ($errors) {
             $_SESSION['contact_form'] = $form;
             $_SESSION['contact_errors'] = $errors;
@@ -68,6 +91,7 @@ class HomeController
             'subject' => $form['subject'],
             'message' => $form['message'],
             'locale' => i18n_locale(),
+            'emailed' => $this->sendContactEmail($form)['ok'],
             'createdAt' => gmdate('c'),
         ]);
         if (!$submitted) {

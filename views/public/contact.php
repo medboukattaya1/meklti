@@ -21,7 +21,7 @@ $field = static fn(string $name): string => e((string) ($form[$name] ?? ''));
                     <span class="contact-detail-mark" aria-hidden="true">@</span>
                     <div>
                         <h3><?= e(t('contact.email_title')) ?></h3>
-                        <a href="mailto:contact@meklti.com">contact@meklti.com</a>
+                        <a href="mailto:<?= e(CONTACT_TO) ?>"><?= e(CONTACT_TO) ?></a>
                     </div>
                 </div>
                 <div class="contact-detail">
@@ -84,6 +84,21 @@ $field = static fn(string $name): string => e((string) ($form[$name] ?? ''));
                         <textarea id="contact-message" name="message" rows="6" maxlength="5000" required
                             <?= isset($errors['message']) ? 'aria-invalid="true" aria-describedby="contact-message-error"' : '' ?>><?= $field('message') ?></textarea>
                         <?php if (isset($errors['message'])): ?><p class="field-error" id="contact-message-error"><?= e($errors['message']) ?></p><?php endif; ?>
+                    </div>
+                    <?php // honeypot: bots fill this hidden field, humans can't see it ?>
+                    <div style="position:absolute;left:-9999px;top:-9999px;" aria-hidden="true">
+                        <label for="contact-website"><?= e(t('contact.captcha_honey')) ?></label>
+                        <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off">
+                    </div>
+                    <?php [$captchaQ, $captchaA] = captcha_challenge(); ?>
+                    <input type="hidden" name="captcha_hash" value="<?= e($captchaA) ?>">
+                    <div class="field<?= isset($errors['captcha']) ? ' has-error' : '' ?>">
+                        <label for="contact-captcha"><?= e(t('contact.captcha')) ?> <span aria-hidden="true">*</span></label>
+                        <input id="contact-captcha" name="captcha" type="text" inputmode="numeric" dir="ltr"
+                            required autocomplete="off" style="max-width:160px"
+                            <?= isset($errors['captcha']) ? 'aria-invalid="true"' : '' ?>>
+                        <span class="muted"><?= e($captchaQ) ?></span>
+                        <?php if (isset($errors['captcha'])): ?><p class="field-error"><?= e($errors['captcha']) ?></p><?php endif; ?>
                     </div>
                     <p class="contact-privacy-note"><?= e(t('contact.privacy_note')) ?></p>
                     <button class="btn btn-primary btn-lg contact-submit" type="submit">

@@ -52,6 +52,24 @@ class AdminController
         ], 'layouts/admin.php');
     }
 
+    public function messages(): void
+    {
+        $store = new JsonStorage('contact_messages.json');
+        $rows = $store->all();
+        usort($rows, fn($a, $b) => strcmp($b['createdAt'] ?? '', $a['createdAt'] ?? ''));
+        View::render('admin/messages', [
+            'title' => t('admin.messages'),
+            'messages' => $rows,
+        ], 'layouts/admin.php');
+    }
+
+    public function deleteMessage(): void
+    {
+        (new JsonStorage('contact_messages.json'))->delete((string) ($_POST['id'] ?? ''));
+        flash('success', t('dash.deleted'));
+        redirect('admin/messages');
+    }
+
     // ─── actions ─────────────────────────────────────────────────────────
 
     public function createInvitation(): void

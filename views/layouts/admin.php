@@ -6,6 +6,7 @@ $nav = [
     ['path' => 'admin/restaurants', 'key' => 'admin.restaurants'],
     ['path' => 'admin/users', 'key' => 'admin.users'],
     ['path' => 'admin/invitations', 'key' => 'admin.invitations'],
+    ['path' => 'admin/messages', 'key' => 'admin.messages'],
     ['path' => 'admin/settings', 'key' => 'admin.settings'],
 ];
 ?>

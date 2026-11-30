@@ -8,7 +8,7 @@ class Mailer
     /**
      * Send an email via SMTP. Returns [ok => bool, error => ?string].
      */
-    public function send(string $to, string $subject, string $html, string $textAlt = ''): array
+    public function send(string $to, string $subject, string $html, string $textAlt = '', ?string $replyTo = null): array
     {
         if (!MAIL_ENABLED)
             return ['ok' => false, 'error' => 'mail_disabled'];
@@ -22,7 +22,7 @@ class Mailer
             $this->cmd('RCPT TO:<' . $to . '>', 250);
             $this->cmd('DATA', 354);
 
-            $msg = $this->buildMessage($to, $subject, $html, $textAlt);
+            $msg = $this->buildMessage($to, $subject, $html, $textAlt, $replyTo);
             // dot-stuffing per RFC 5321
             $msg = preg_replace('/^\./m', '..', $msg);
             // Write the body line by line — a single large fwrite can deadlock
@@ -96,7 +96,7 @@ class Mailer
         return parse_url(BASE_URL, PHP_URL_HOST) ?: 'meklti.tn';
     }
 
-    private function buildMessage(string $to, string $subject, string $html, string $textAlt): string
+    private function buildMessage(string $to, string $subject, string $html, string $textAlt, ?string $replyTo = null): string
     {
         $from = MAIL_FROM;
         $fromName = '=?UTF-8?B?' . base64_encode(MAIL_FROM_NAME) . '?=';
@@ -108,6 +108,7 @@ class Mailer
             . "Subject: $subj\r\n"
             . "Date: $date\r\n"
             . "Message-ID: <" . bin2hex(random_bytes(12)) . "@meklti.tn>\r\n"
+            . ($replyTo ? "Reply-To: <$replyTo>\r\n" : '')
             . "MIME-Version: 1.0\r\n";
 
         if ($textAlt !== '') {

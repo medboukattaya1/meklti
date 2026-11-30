@@ -12,6 +12,7 @@ require_once VENDOR_PATH . '/qrcode/QREncoder.php';
 foreach ([
     HELPERS_PATH . '/UrlHelper.php',
     HELPERS_PATH . '/ValidationHelper.php',
+    HELPERS_PATH . '/CaptchaHelper.php',
     HELPERS_PATH . '/ResponseHelper.php',
     HELPERS_PATH . '/ViewHelper.php',
     SERVICES_PATH . '/I18n.php',
@@ -249,6 +250,12 @@ try {
             break;
         case $path === 'admin/invitations':
             AdminMiddleware::handle(); (new AdminController())->invitations();
+            break;
+        case $path === 'admin/messages':
+            AdminMiddleware::handle(); (new AdminController())->messages();
+            break;
+        case $path === 'admin/messages/delete' && $method === 'POST':
+            AdminMiddleware::handle(); CsrfMiddleware::handle(); (new AdminController())->deleteMessage();
             break;
         case $path === 'admin/settings':
             AdminMiddleware::handle();

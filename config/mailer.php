@@ -7,5 +7,6 @@ define('MAIL_ENCRYPTION', 'ssl');   // ssl (implicit TLS) | tls (STARTTLS) | non
 define('MAIL_USERNAME', 'admin-meklti@meklti.tn');
 define('MAIL_PASSWORD', 'UHthlMPU,BQq');
 define('MAIL_FROM', 'admin-meklti@meklti.tn');
+define('CONTACT_TO', 'contact@meklti.tn'); // where contact-form messages are sent
 define('MAIL_FROM_NAME', 'Meklti');
 define('MAIL_TIMEOUT', 15);         // seconds per connection/read
