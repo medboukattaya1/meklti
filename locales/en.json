@@ -274,6 +274,8 @@
   },
   "qr": {
     "help": "This QR code is permanent and always points to your restaurant's public page, even if you change your menu.",
+    "language": "Printable PDF language",
+    "language_help": "Choose the language of the poster text before printing.",
     "copy": "Copy URL",
     "download_png": "Download PNG",
     "download_svg": "Download SVG",

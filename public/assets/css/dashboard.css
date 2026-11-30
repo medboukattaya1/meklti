@@ -91,6 +91,8 @@
 .qr-big { width: 240px; height: 240px; border-radius: 12px; border: 1px solid var(--border); }
 .qr-url-row { display: flex; align-items: center; justify-content: center; gap: .6rem; margin: .6rem 0 1.2rem; flex-wrap: wrap; }
 .qr-actions { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; }
+.qr-lang-field { max-width: 320px; margin: 0 auto 1.2rem; text-align: center; }
+.qr-lang-field select { width: 100%; padding: .45rem .7rem; border: 1px solid var(--border); border-radius: 8px; background: #fff; font: inherit; cursor: pointer; }
 
 /* Appearance */
 .appearance-grid { display: grid; grid-template-columns: 1fr 300px; gap: 1.6rem; align-items: start; }

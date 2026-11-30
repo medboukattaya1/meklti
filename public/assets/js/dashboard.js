@@ -117,12 +117,45 @@
     });
   }
 
-  // ── Print QR ─────────────────────────────────────────────────
+  // ── Print QR (language selectable) ───────────────────────────
+  var PRINT_TEXTS = {
+    ar: {
+      dir: "rtl", lang: "ar",
+      introTitle: "القائمة الرقمية متاع مطعمك",
+      introSub: "سكان الرمز باش تشوف القائمة وتعيش التجربة",
+      scanNote: "سكانني باش تشوف القائمة",
+      serviceTitle: "صفحتك الرقمية مع ماكلتي",
+      serviceText: "قائمة رقمية ساهلة وسريعة وتتبدّل في الحين — بلا تطبيق وبلا ورق.",
+      footer: "Powered by Meklti · ماكلتي",
+    },
+    fr: {
+      dir: "ltr", lang: "fr",
+      introTitle: "Le menu digital de votre restaurant",
+      introSub: "Scannez le code pour découvrir la carte et commander",
+      scanNote: "Scannez-moi pour voir le menu",
+      serviceTitle: "Votre page digitale avec Meklti",
+      serviceText: "Un menu digital simple et rapide, modifiable à tout moment — sans application et sans papier.",
+      footer: "Propulsé par Meklti · ماكلتي",
+    },
+    en: {
+      dir: "ltr", lang: "en",
+      introTitle: "Your restaurant's digital menu",
+      introSub: "Scan the code to browse the menu and enjoy",
+      scanNote: "Scan me to see the menu",
+      serviceTitle: "Your digital page with Meklti",
+      serviceText: "A simple, fast digital menu, editable anytime — no app, no paper.",
+      footer: "Powered by Meklti · ماكلتي",
+    },
+  };
+
   document.addEventListener("click", function (e) {
     var btn = e.target.closest(".print-qr");
     if (!btn) return;
     var img = document.querySelector(".qr-big");
     if (!img) return;
+    var langSelect = document.querySelector(".print-lang");
+    var lang = langSelect && PRINT_TEXTS[langSelect.value] ? langSelect.value : "fr";
+    var T = PRINT_TEXTS[lang];
     var restaurantName = btn.getAttribute("data-restaurant-name") || "Restaurant";
     var restaurantLogo = btn.getAttribute("data-restaurant-logo") || "";
     var publicUrl = btn.getAttribute("data-public-url") || "";
@@ -168,7 +201,7 @@
         restaurantName.charAt(0).toUpperCase() +
         "</div>";
     frame.srcdoc =
-      "<!doctype html><html lang=\"ar\" dir=\"rtl\"><head><title>" +
+      "<!doctype html><html lang=\"" + T.lang + "\" dir=\"" + T.dir + "\"><head><title>" +
       safeName +
       " · Meklti</title>" +
       "<style>" +
@@ -177,15 +210,15 @@
       ".brand{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;border-bottom:1px solid #dbe8e1;padding-bottom:10mm}" +
       ".brand-mark{width:34px;height:34px;border-radius:10px;background:#173f35;color:#fff;font-size:22px;font-weight:700;line-height:34px}" +
       ".brand-name{font-size:23px;font-weight:700;letter-spacing:.3px}.intro{margin:12mm 0 7mm}.intro h1{font-size:28px;margin:0 0 4mm}.intro p{font-size:14px;color:#526b62;margin:0}.restaurant-logo{width:24mm;height:24mm;border-radius:50%;object-fit:cover;border:2px solid #dbe8e1;margin-bottom:4mm}.logo-fallback{display:flex;align-items:center;justify-content:center;background:#286b55;color:#fff;font-size:28px;font-weight:700}.restaurant-name{font-size:23px;font-weight:700;margin:0 0 8mm}.qr-frame{padding:7mm;background:#fff;border:1px solid #dbe8e1;border-radius:6mm;box-shadow:0 3px 14px rgba(23,63,53,.1)}.qr{display:block;width:92mm;height:92mm;image-rendering:pixelated}.scan-note{font-size:16px;font-weight:700;margin:7mm 0 2mm}.url{direction:ltr;font-size:10px;color:#526b62;word-break:break-all;max-width:150mm}.service{margin-top:auto;width:100%;border-top:1px solid #dbe8e1;padding-top:9mm;color:#526b62}.service strong{display:block;color:#173f35;font-size:14px;margin-bottom:2mm}.service p{font-size:11px;line-height:1.7;margin:0}.footer{font-size:10px;color:#879991;margin-top:5mm} @media print{.sheet{min-height:297mm}}</style>" +
-      "</head><body><main class=\"sheet\"><header class=\"brand\"><span class=\"brand-mark\">م</span><span class=\"brand-name\">Meklti · ماكلتي</span></header>" +
-      "<section class=\"intro\"><h1>القائمة الرقمية متاع مطعمك</h1><p>سكان الرمز باش تشوف القائمة وتعيش التجربة</p></section>" +
+      "</head><body><main class=\"sheet\"><header class=\"brand\"><span class=\"brand-name\">Meklti · ماكلتي</span></header>" +
+      "<section class=\"intro\"><h1>" + printEscape(T.introTitle) + "</h1><p>" + printEscape(T.introSub) + "</p></section>" +
       logoMarkup +
       "<h2 class=\"restaurant-name\">" +
       safeName +
       "</h2><div class=\"qr-frame\"><img class=\"qr\" src=\"" +
       safeQr +
-      "\" alt=\"QR code\"></div><p class=\"scan-note\">سكانني باش تشوف القائمة</p><p class=\"url\">" +
+      "\" alt=\"QR code\"></div><p class=\"scan-note\">" + printEscape(T.scanNote) + "</p><p class=\"url\">" +
       safeUrl +
-      "</p><section class=\"service\"><strong>صفحتك الرقمية مع ماكلتي</strong><p>قائمة رقمية ساهلة وسريعة وتتبدّل في الحين — بلا تطبيق وبلا ورق.</p></section><footer class=\"footer\">Powered by Meklti · ماكلتي</footer></main></body></html>";
+      "</p><section class=\"service\"><strong>" + printEscape(T.serviceTitle) + "</strong><p>" + printEscape(T.serviceText) + "</p></section><footer class=\"footer\">" + printEscape(T.footer) + "</footer></main></body></html>";
   });
 })();

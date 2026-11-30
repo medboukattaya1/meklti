@@ -50,6 +50,13 @@
     <?= View::partial('partials/landing_header'); ?>
     <?= $content ?>
     <?= View::partial('partials/footer'); ?>
+    <a class="wa-float" href="https://wa.me/<?= e(CONTACT_WHATSAPP) ?>" target="_blank" rel="noopener"
+        aria-label="WhatsApp">
+        <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 19l1.2-3A8 8 0 1 1 8 18.2L5 19Z" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M9.3 8.5c.3-.4.7-.4 1-.1l1.1 1.2c.3.3.3.6.1.9l-.5.6c.6 1 1.3 1.6 2.4 2.1l.5-.5c.3-.3.6-.3.9-.1l1.2.8c.4.3.4.7.1 1.1-.5.7-1.2 1-2 .8-2.7-.7-5-3-5.8-5.7-.2-.4 0-.8.4-1.1Z" fill="currentColor"/>
+        </svg>
+    </a>
     <script src="<?= asset('js/main.js') ?>" defer></script>
     <script src="<?= asset('js/notifications.js') ?>" defer></script>
 </body>

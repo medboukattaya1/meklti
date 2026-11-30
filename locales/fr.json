@@ -277,6 +277,8 @@
   },
   "qr": {
     "help": "Ce QR code est définitif et pointe toujours vers la page publique de votre restaurant, même si vous modifiez votre menu.",
+    "language": "Langue du PDF imprimable",
+    "language_help": "Choisissez la langue du texte sur le poster avant de l’imprimer.",
     "copy": "Copier l'URL",
     "download_png": "Télécharger PNG",
     "download_svg": "Télécharger SVG",
