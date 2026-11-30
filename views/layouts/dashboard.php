@@ -66,6 +66,22 @@ $nav = dashboard_nav('');
                     aria-expanded="false">☰</button>
                 <div class="dash-topbar-title"><?= e($title ?? '') ?></div>
                 <div class="dash-topbar-actions">
+                    <?php if (is_admin()): $all = (new RestaurantService())->all(); ?>
+                        <form method="get" action="<?= url('dashboard') ?>" class="admin-restaurant-picker">
+                            <select name="restaurant" onchange="this.form.submit()" aria-label="<?= e(t('admin.restaurants')) ?>">
+                                <?php if (empty($all) || empty($r)): ?>
+                                    <option value=""><?= e(t('admin.restaurants')) ?></option>
+                                <?php endif; ?>
+                                <?php foreach ($all as $opt): ?>
+                                    <option value="<?= e($opt['id']) ?>"<?= (($_GET['restaurant'] ?? $_SESSION['admin_restaurant'] ?? '') === $opt['id']) ? ' selected' : '' ?>>
+                                        <?= e($opt['name']) ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
+                            <noscript><button type="submit" class="btn btn-ghost btn-sm"><?= e(t('common.save')) ?></button></noscript>
+                        </form>
+                        <a class="btn btn-ghost btn-sm" href="<?= url('admin/exit-restaurant') ?>">● <?= e(t('admin.panel')) ?></a>
+                    <?php endif; ?>
                     <div class="lang-switch">
                         <?php foreach (['fr' => 'FR', 'en' => 'EN', 'ar' => 'ع'] as $l => $label): ?>
                             <a class="lang-link<?= i18n_locale() === $l ? ' active' : '' ?>"

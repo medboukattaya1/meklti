@@ -12,8 +12,26 @@ class RestaurantService
         $this->qr = new QRCodeService();
     }
 
+    /**
+     * The restaurant the current user may manage: their own, or — for admins —
+     * the one selected via ?restaurant= (impersonation to edit any restaurant).
+     */
     public function forOwner(string $ownerId): ?array
     {
+        if (is_admin()) {
+            $selected = trim((string) ($_GET['restaurant'] ?? ($_SESSION['admin_restaurant'] ?? '')));
+            if ($selected !== '') {
+                $r = $this->get($selected) ?? $this->bySlug($selected);
+                if ($r) {
+                    $_SESSION['admin_restaurant'] = $r['id'];
+                    return $r;
+                }
+            }
+            if (isset($_SESSION['admin_restaurant'])) {
+                return $this->get($_SESSION['admin_restaurant']);
+            }
+            return null;
+        }
         return $this->restaurants->findWhere(fn($r) => ($r['ownerId'] ?? '') === $ownerId);
     }
 

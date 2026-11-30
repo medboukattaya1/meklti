@@ -167,6 +167,13 @@ class AdminController
         redirect('admin/users');
     }
 
+    /** Leave "editing another restaurant" mode and go back to the admin panel. */
+    public function exitRestaurant(): void
+    {
+        unset($_SESSION['admin_restaurant']);
+        redirect('admin');
+    }
+
     public function settings(): void
     {
         $store = new JsonStorage('settings.json');

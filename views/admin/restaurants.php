@@ -29,6 +29,7 @@
                                 class="badge <?= !empty($r['published']) ? 'badge-green' : 'badge-gray' ?>"><?= !empty($r['published']) ? e(t('dash.published')) : e(t('dash.unpublished')) ?></span>
                         </td>
                         <td class="table-actions">
+                            <a class="btn btn-ghost btn-sm" href="<?= url('dashboard?restaurant=' . $r['id']) ?>"><?= e(t('nav.my_restaurant')) ?></a>
                             <button type="button" class="btn btn-ghost btn-sm" data-admin-edit-restaurant="<?= e($r['id']) ?>"
                                 data-name="<?= e($r['name']) ?>" data-city="<?= e($r['city'] ?? '') ?>"
                                 data-published="<?= !empty($r['published']) ? '1' : '0' ?>"><?= e(t('common.edit')) ?></button>

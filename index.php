@@ -284,6 +284,9 @@ try {
         case $path === 'admin/users/delete' && $method === 'POST':
             AdminMiddleware::handle(); CsrfMiddleware::handle(); (new AdminController())->deleteUser();
             break;
+        case $path === 'admin/exit-restaurant':
+            AdminMiddleware::handle(); (new AdminController())->exitRestaurant();
+            break;
 
         default:
             http_response_code(404);

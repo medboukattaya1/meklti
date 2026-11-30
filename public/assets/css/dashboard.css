@@ -35,6 +35,10 @@
 }
 .dash-topbar-title { font-weight: 700; }
 .dash-topbar-actions { margin-inline-start: auto; display: flex; align-items: center; gap: .8rem; }
+.admin-restaurant-picker select {
+    max-width: 200px; padding: .38rem .6rem; border: 1px solid var(--border); border-radius: 8px;
+    background: #fff; font: inherit; font-size: .85rem; color: var(--text); cursor: pointer;
+}
 .dash-burger { display: none; background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--primary); padding: .2rem .5rem; }
 .dash-content { padding: 1.7rem 1.6rem 3rem; max-width: 1100px; width: 100%; margin: 0 auto; }
 

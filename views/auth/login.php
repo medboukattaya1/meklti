@@ -24,7 +24,7 @@
         </form>
         <p class="auth-alt">
             <?= e(t('auth.no_account')) ?>
-            <a href="<?= url('about') ?>#contact"><?= e(t('auth.request_invitation')) ?></a>
+            <a href="<?= url('contact') ?>"><?= e(t('auth.request_invitation')) ?></a>
         </p>
         <div class="lang-switch lang-switch-center">
             <?php foreach (['fr' => 'FR', 'en' => 'EN', 'ar' => 'ع'] as $l => $label): ?>
