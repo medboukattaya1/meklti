@@ -17,7 +17,8 @@
     <meta property="og:image" content="https://meklti.tn/assets/images/og-image.jpg">
 
     <title>Meklti - Menu Digital QR Code pour Restaurants en Tunisie</title>
-    <link rel="icon" href="<?= asset('images/favicon.svg') ?>" type="image/svg+xml">
+    <link rel="icon" type="image/png" href="/assets/images/favicon.png"  sizes="48x48">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -33,7 +34,7 @@
   "@type": "Organization",
   "name": "Meklti",
   "url": "https://meklti.tn/",
-  "description": "Digital menu and QR code solutions for restaurants in Tunisia.",
+  "description": "Créez votre menu digital et partagez-le avec vos clients grâce à un QR code.",
   "logo": "https://meklti.tn/public/assets/images/logo-fr.png"
 }
 </script>
