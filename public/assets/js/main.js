@@ -9,18 +9,34 @@
 
   // ── Mobile nav (landing) ──────────────────────────────────────
   var burger = document.getElementById("navBurger");
-  var nav = document.getElementById("siteNav");
-  if (burger && nav) {
+  var menu = document.getElementById("mobileMenu");
+  var backdrop = document.getElementById("navBackdrop");
+  if (burger && menu && backdrop) {
+    var closeMenu = function () {
+      menu.hidden = true;
+      backdrop.hidden = true;
+      backdrop.classList.remove("show");
+      burger.classList.remove("open");
+      burger.setAttribute("aria-expanded", "false");
+      document.body.classList.remove("nav-open");
+    };
+    var openMenu = function () {
+      menu.hidden = false;
+      backdrop.hidden = false;
+      requestAnimationFrame(function () { backdrop.classList.add("show"); });
+      burger.classList.add("open");
+      burger.setAttribute("aria-expanded", "true");
+      document.body.classList.add("nav-open");
+    };
     burger.addEventListener("click", function () {
-      var open = nav.classList.toggle("open");
-      burger.classList.toggle("open", open);
-      burger.setAttribute("aria-expanded", String(open));
+      menu.hidden ? openMenu() : closeMenu();
     });
-    nav.addEventListener("click", function (e) {
-      if (e.target.tagName === "A") {
-        nav.classList.remove("open");
-        burger.classList.remove("open");
-      }
+    backdrop.addEventListener("click", closeMenu);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !menu.hidden) closeMenu();
+    });
+    menu.addEventListener("click", function (e) {
+      if (e.target.closest("a")) closeMenu();
     });
   }
 
