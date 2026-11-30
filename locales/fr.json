@@ -61,6 +61,16 @@
     "s3": "Téléchargez votre QR code",
     "s3d": "Imprimez-le et posez-le sur les tables : vos clients scannent et dégustent."
   },
+  "usage": {
+    "title": "Votre restaurant passe au digital",
+    "subtitle": "Un seul QR code, utilisé partout dans votre établissement. Voici comment vos clients le rencontreront au quotidien.",
+    "u1": "Sur la table",
+    "u1d": "Un petit stand ou un autocollant sur chaque table : le client scanne et parcourt votre menu pendant qu'il attend, sans attendre le serveur.",
+    "u2": "À la réception \/ au comptoir",
+    "u2d": "Un affichage élégant près de la caisse ou de l'accueil : les clients qui attendent découvrent votre carte, vos plats du jour et vos promotions.",
+    "u3": "Sur la vitrine et les menus papier",
+    "u3d": "Un autocollant sur la vitrine attire les passants : ils scannent avant même d'entrer. Ajoutez le QR sur vos menus papier pour compléter l'expérience."
+  },
   "pricing": {
     "title": "Tarifs simples",
     "subtitle": "Commencez gratuitement, évoluez quand vous voulez.",

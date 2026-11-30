@@ -69,6 +69,30 @@
     </div>
 </section>
 
+<section class="section" id="usage">
+    <div class="container">
+        <div class="section-head">
+            <h2><?= e(t('usage.title')) ?></h2>
+            <p><?= e(t('usage.subtitle')) ?></p>
+        </div>
+        <div class="usage-grid">
+            <?php foreach ([
+                ['usage-table.jpg', 'usage.u1', 'usage.u1d'],
+                ['usage-reception.jpg', 'usage.u2', 'usage.u2d'],
+                ['usage-sticker.jpg', 'usage.u3', 'usage.u3d'],
+            ] as [$img, $title, $desc]): ?>
+                <article class="usage-card">
+                    <div class="usage-visual">
+                        <img src="<?= asset('images/' . $img) ?>" alt="" loading="lazy" width="400" height="300">
+                    </div>
+                    <h3><?= e(t($title)) ?></h3>
+                    <p><?= e(t($desc)) ?></p>
+                </article>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+
 <section class="section section-alt" id="how">
     <div class="container">
         <div class="section-head">

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="QR code à la réception ou au comptoir">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eaf1ee"/><stop offset="1" stop-color="#dce9e3"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg2)"/>
+  <!-- counter -->
+  <rect x="40" y="196" width="320" height="70" rx="8" fill="#8a5a33"/>
+  <rect x="40" y="188" width="320" height="18" rx="6" fill="#a4713f"/>
+  <!-- poster / A5 frame on the counter -->
+  <rect x="150" y="70" width="100" height="126" rx="8" fill="#fff" stroke="#cfd8d3" stroke-width="2"/>
+  <rect x="158" y="78" width="84" height="16" rx="4" fill="#286B55"/>
+  <!-- QR -->
+  <g transform="translate(174,102)" fill="#173F35">
+    <rect width="52" height="52" rx="3" fill="#fff"/>
+    <path d="M0 0h16v16H0zM36 0h16v16H36zM0 36h16v16H0z"/>
+    <rect x="5" y="5" width="6" height="6" fill="#fff"/>
+    <rect x="41" y="5" width="6" height="6" fill="#fff"/>
+    <rect x="5" y="41" width="6" height="6" fill="#fff"/>
+    <rect x="22" y="2" width="6" height="6"/><rect x="22" y="10" width="6" height="6"/>
+    <rect x="2" y="22" width="6" height="6"/><rect x="10" y="22" width="6" height="6"/>
+    <rect x="22" y="22" width="6" height="6"/><rect x="30" y="22" width="6" height="6"/>
+    <rect x="42" y="22" width="6" height="6"/><rect x="22" y="30" width="6" height="6"/>
+    <rect x="30" y="30" width="6" height="6"/><rect x="42" y="36" width="6" height="6"/>
+    <rect x="22" y="42" width="6" height="6"/><rect x="30" y="42" width="6" height="6"/>
+  </g>
+  <!-- small plant -->
+  <path d="M74 196 c-14 -26 6 -46 14 -30 8 -18 26 -2 12 30z" fill="#3f8f6e"/>
+  <rect x="80" y="180" width="14" height="18" rx="3" fill="#b98045"/>
+  <!-- guest scanning with phone -->
+  <circle cx="320" cy="120" r="18" fill="#e8b98a"/>
+  <rect x="304" y="138" width="34" height="52" rx="10" fill="#286B55"/>
+  <rect x="312" y="146" width="20" height="30" rx="3" fill="#fff"/>
+  <!-- scan line -->
+  <path d="M268 128 h34" stroke="#E99A46" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 4"/>
+</svg>

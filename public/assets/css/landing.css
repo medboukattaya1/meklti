@@ -89,6 +89,18 @@ body.nav-open { overflow: hidden; }
 .feature-card h3 { font-size: 1rem; margin-bottom: .3rem; }
 .feature-card p { font-size: .87rem; color: var(--text-2); margin: 0; }
 
+/* Usage — QR in the restaurant */
+.usage-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; }
+.usage-card {
+    background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+    overflow: hidden; box-shadow: var(--shadow); transition: transform .18s, box-shadow .18s;
+}
+.usage-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.usage-visual { background: var(--cream); border-bottom: 1px solid var(--border); }
+.usage-visual img { display: block; width: 100%; height: auto; }
+.usage-card h3 { padding: 1.1rem 1.3rem 0; font-size: 1.05rem; }
+.usage-card p { padding: .35rem 1.3rem 1.4rem; margin: 0; color: var(--text-2); font-size: .9rem; line-height: 1.55; }
+
 /* Steps */
 .steps-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; counter-reset: step; }
 .step-card { background: #fff; border-radius: var(--radius); border: 1px solid var(--border); padding: 1.7rem 1.4rem; box-shadow: var(--shadow); }
@@ -162,6 +174,7 @@ body.nav-open { overflow: hidden; }
     .hero-grid { grid-template-columns: 1fr; }
     .hero-visual { order: -1; }
     .features-grid { grid-template-columns: repeat(2, 1fr); }
+    .usage-grid { grid-template-columns: 1fr; }
     .steps-grid { grid-template-columns: 1fr; }
     .footer-grid { grid-template-columns: 1fr 1fr; }
 }

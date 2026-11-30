@@ -60,6 +60,16 @@
     "s3": "Download your QR code",
     "s3d": "Print it and place it on the tables — customers scan and enjoy."
   },
+  "usage": {
+    "title": "Take your restaurant digital",
+    "subtitle": "One QR code, used everywhere in your venue. Here is how your customers will meet it every day.",
+    "u1": "On the table",
+    "u1d": "A small stand or sticker on every table: guests scan and browse your menu while they wait, without waiting for the waiter.",
+    "u2": "At the reception \/ counter",
+    "u2d": "An elegant display near the till or the front desk: waiting customers discover your menu, daily specials and promotions.",
+    "u3": "On your window and paper menus",
+    "u3d": "A sticker on the window attracts passers-by: they scan before even walking in. Add the QR to your paper menus to complete the experience."
+  },
   "pricing": {
     "title": "Simple pricing",
     "subtitle": "Start free, upgrade whenever you want.",
