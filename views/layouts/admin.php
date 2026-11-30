@@ -53,8 +53,9 @@ $nav = [
                 <?php endforeach; ?>
             </nav>
             <div class="dash-sidebar-footer">
-                <a class="btn btn-ghost btn-sm btn-block"
-                    href="<?= url('dashboard') ?>"><?= e(t('nav.my_restaurant')) ?></a>
+                <a class="btn btn-ghost btn-sm btn-block" href="<?= url('dashboard') ?>">
+                    🏪 <?= e(t('nav.my_restaurant')) ?>
+                </a>
                 <a class="btn btn-ghost btn-sm btn-block" href="<?= url('logout') ?>"><?= e(t('nav.logout')) ?></a>
             </div>
         </aside>

@@ -5,9 +5,8 @@
     <form method="post" action="<?= url('admin/invitations/create') ?>" class="form inline-form">
         <?= csrf_field() ?>
         <div class="field">
-            <label for="email"><?= e(t('fields.email')) ?> <span
-                    class="muted">(<?= e(t('common.optional')) ?>)</span></label>
-            <input type="email" id="email" name="email" placeholder="owner@example.com">
+            <label for="email"><?= e(t('fields.email')) ?> <span  class="muted"></span></label>
+            <input type="email" id="email" name="email" required placeholder="owner@example.com">
         </div>
         <div class="field">
             <label for="restaurantName"><?= e(t('fields.restaurant_name')) ?> <span

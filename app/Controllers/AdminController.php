@@ -56,12 +56,29 @@ class AdminController
 
     public function createInvitation(): void
     {
-        $inv = $this->invitations->create(
-            trim((string) ($_POST['email'] ?? '')),
-            trim((string) ($_POST['restaurantName'] ?? ''))
-        );
+        $email = mb_strtolower(trim((string) ($_POST['email'] ?? '')));
+
+        // Only new emails can be invited — existing accounts are rejected.
+        if ($email !== '' && $this->auth->findByEmail($email)) {
+            flash('error', t('validation.email_taken'));
+            redirect('admin/invitations');
+        }
+
+        $inv = $this->invitations->create($email, trim((string) ($_POST['restaurantName'] ?? '')));
+        $link = $this->invitations->linkFor($inv);
+
+        // Send the register link by email when we have a recipient.
+        $mailError = null;
+        if ($email !== '' && filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $sent = InvitationMailer::sendInvitation($email, $link, $inv['restaurantName'] ?? '');
+            if (!$sent['ok'])
+                $mailError = $sent['error'];
+        }
+
         flash('success', t('admin.invitation_created'));
-        $_SESSION['last_invitation_link'] = $this->invitations->linkFor($inv);
+        if ($mailError)
+            flash('error', t('admin.invitation_mail_failed'));
+        $_SESSION['last_invitation_link'] = $link;
         redirect('admin/invitations');
     }
 

@@ -132,6 +132,22 @@
     }
   });
 
+  // ── Admin restaurant edit modal ─────────────────────────────
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-admin-edit-restaurant]");
+    if (!btn) return;
+    e.preventDefault();
+    var form = document.getElementById("adminRestaurantModal");
+    if (!form) return;
+    var dlg = form.showModal ? form : null;
+    if (!dlg) return;
+    document.getElementById("admRId").value = btn.getAttribute("data-admin-edit-restaurant");
+    document.getElementById("admRName").value = btn.getAttribute("data-name") || "";
+    document.getElementById("admRCity").value = btn.getAttribute("data-city") || "";
+    document.getElementById("admRPublished").checked = btn.getAttribute("data-published") === "1";
+    dlg.showModal();
+  });
+
   // ── Slug pickers (onboarding step 5 / settings) ──────────────
   document.addEventListener("click", function (e) {
     var pick = e.target.closest(".pick-slug");

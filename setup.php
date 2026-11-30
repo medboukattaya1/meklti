@@ -7,6 +7,7 @@
  * or run `php setup.php <name> <email> <password>` from the project root.
  */
 require_once __DIR__ . '/config/app.php';
+require_once __DIR__ . '/config/mailer.php';
 require_once VENDOR_PATH . '/qrcode/QREncoder.php';
 
 foreach ([
@@ -23,6 +24,8 @@ foreach ([
     SERVICES_PATH . '/InvitationService.php',
     SERVICES_PATH . '/RestaurantService.php',
     SERVICES_PATH . '/MenuService.php',
+    SERVICES_PATH . '/Mailer.php',
+    SERVICES_PATH . '/InvitationMailer.php',
     MIDDLEWARE_PATH . '/AuthMiddleware.php',
     MIDDLEWARE_PATH . '/AdminMiddleware.php',
     MIDDLEWARE_PATH . '/CsrfMiddleware.php',

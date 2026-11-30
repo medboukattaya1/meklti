@@ -340,6 +340,7 @@
     "copy_link": "Copier le lien",
     "revoke": "Révoquer",
     "invitation_created": "Invitation créée",
+    "invitation_mail_failed": "L'email d'invitation n'a pas pu être envoyé. Utilisez le lien ci-dessous.",
     "invitation_revoked": "Invitation révoquée",
     "invitation_cannot_revoke": "Impossible de révoquer cette invitation",
     "no_invitations": "Aucune invitation pour le moment.",

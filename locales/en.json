@@ -337,6 +337,7 @@
     "copy_link": "Copy link",
     "revoke": "Revoke",
     "invitation_created": "Invitation created",
+    "invitation_mail_failed": "The invitation email could not be sent. Use the link below.",
     "invitation_revoked": "Invitation revoked",
     "invitation_cannot_revoke": "This invitation cannot be revoked",
     "no_invitations": "No invitations yet.",

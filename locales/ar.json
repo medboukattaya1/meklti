@@ -339,6 +339,7 @@
     "copy_link": "انسخ اللينك",
     "revoke": "ألغي",
     "invitation_created": "الدعوة تعملت",
+    "invitation_mail_failed": "ماقدرناش نبعثو إيميل الدعوة. استعمل الرابط لي تحت.",
     "invitation_revoked": "الدعوة تلغات",
     "invitation_cannot_revoke": "ما تنجمش تلغي الدعوة هاذي",
     "no_invitations": "ما فماش دعوات توّا.",

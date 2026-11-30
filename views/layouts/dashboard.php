@@ -52,6 +52,11 @@ $nav = dashboard_nav('');
                     <span class="user-avatar"><?= e(mb_substr($user['name'] ?? 'U', 0, 1)) ?></span>
                     <span class="user-name"><?= e($user['name'] ?? '') ?></span>
                 </div>
+                <?php if (is_admin()): ?>
+                    <a class="btn btn-ghost btn-sm btn-block" href="<?= url('admin') ?>">
+                        ● <?= e(t('admin.panel')) ?>
+                    </a>
+                <?php endif; ?>
                 <a class="btn btn-ghost btn-sm btn-block" href="<?= url('logout') ?>"><?= e(t('nav.logout')) ?></a>
             </div>
         </aside>
