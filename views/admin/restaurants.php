@@ -15,6 +15,7 @@
             </thead>
             <tbody>
                 <?php $userIndex = [];
+                $svcRestaurants = new RestaurantService();
                 foreach ($users as $u) {
                     $userIndex[$u['id']] = $u;
                 }
@@ -25,24 +26,41 @@
                         <td><?= e($r['city'] ?? '—') ?></td>
                         <td><?= e($owner['name'] ?? '—') ?><br><span class="muted small"><?= e($owner['email'] ?? '') ?></span>
                         </td>
-                        <td><span
-                                class="badge <?= !empty($r['published']) ? 'badge-green' : 'badge-gray' ?>"><?= !empty($r['published']) ? e(t('dash.published')) : e(t('dash.unpublished')) ?></span>
+                        <td>
+                            <span class="badge <?= !empty($r['published']) && $svcRestaurants->planActive($r) ? 'badge-green' : 'badge-gray' ?>"><?= !empty($r['published']) ? e(t('dash.published')) : e(t('dash.unpublished')) ?></span>
+<?php $planLeft = $svcRestaurants->planDaysLeft($r); if ($planLeft !== null): ?>
+                            <div class="muted small plan-info"><?= e(t('admin.plan_' . ($r['plan'] ?? 'trial'))) ?> · <?= e(t('admin.plan_days', ['days' => $planLeft])) ?></div>
+<?php else: ?>
+                            <div class="muted small plan-info"><?= e(t('admin.plan_legacy')) ?></div>
+<?php endif; ?>
                         </td>
-                        <td class="table-actions">
-                            <a class="btn btn-ghost btn-sm" href="<?= url('dashboard?restaurant=' . $r['id']) ?>"><?= e(t('nav.my_restaurant')) ?></a>
-                            <button type="button" class="btn btn-ghost btn-sm" data-admin-edit-restaurant="<?= e($r['id']) ?>"
-                                data-name="<?= e($r['name']) ?>" data-city="<?= e($r['city'] ?? '') ?>"
-                                data-published="<?= !empty($r['published']) ? '1' : '0' ?>"><?= e(t('common.edit')) ?></button>
-                            <form method="post" action="<?= url('admin/restaurants/toggle') ?>" class="inline">
-                                <?= csrf_field() ?><input type="hidden" name="id" value="<?= e($r['id']) ?>">
-                                <button type="submit"
-                                    class="btn btn-ghost btn-sm"><?= !empty($r['published']) ? e(t('admin.deactivate')) : e(t('admin.activate')) ?></button>
-                            </form>
-                            <form method="post" action="<?= url('admin/restaurants/delete') ?>" class="inline"
-                                data-confirm="<?= e(t('admin.delete_confirm', ['name' => $r['name']])) ?>">
-                                <?= csrf_field() ?><input type="hidden" name="id" value="<?= e($r['id']) ?>">
-                                <button type="submit" class="btn btn-danger btn-sm"><?= e(t('common.delete')) ?></button>
-                            </form>
+                        <td class="table-actions restaurant-actions">
+                            <div class="restaurant-actions-row">
+                                <a class="btn btn-ghost btn-sm" href="<?= url('dashboard?restaurant=' . $r['id']) ?>"><?= e(t('nav.my_restaurant')) ?></a>
+                                <button type="button" class="btn btn-ghost btn-sm" data-admin-edit-restaurant="<?= e($r['id']) ?>"
+                                    data-name="<?= e($r['name']) ?>" data-city="<?= e($r['city'] ?? '') ?>"
+                                    data-published="<?= !empty($r['published']) ? '1' : '0' ?>"><?= e(t('common.edit')) ?></button>
+                                <form method="post" action="<?= url('admin/restaurants/plan') ?>" class="inline plan-form">
+                                    <?= csrf_field() ?><input type="hidden" name="id" value="<?= e($r['id']) ?>">
+                                    <select name="plan" class="plan-select" aria-label="<?= e(t('admin.plan')) ?>">
+                                        <option value="trial"<?= ($r['plan'] ?? 'trial') === 'trial' ? ' selected' : '' ?>><?= e(t('admin.plan_trial')) ?></option>
+                                        <option value="annual"<?= ($r['plan'] ?? '') === 'annual' ? ' selected' : '' ?>><?= e(t('admin.plan_annual')) ?></option>
+                                    </select>
+                                    <button type="submit" class="btn btn-ghost btn-sm"><?= e(t('admin.plan_update')) ?></button>
+                                </form>
+                            </div>
+                            <div class="restaurant-actions-row">
+                                <form method="post" action="<?= url('admin/restaurants/toggle') ?>" class="inline">
+                                    <?= csrf_field() ?><input type="hidden" name="id" value="<?= e($r['id']) ?>">
+                                    <button type="submit"
+                                        class="btn btn-ghost btn-sm"><?= !empty($r['published']) ? e(t('admin.deactivate')) : e(t('admin.activate')) ?></button>
+                                </form>
+                                <form method="post" action="<?= url('admin/restaurants/delete') ?>" class="inline"
+                                    data-confirm="<?= e(t('admin.delete_confirm', ['name' => $r['name']])) ?>">
+                                    <?= csrf_field() ?><input type="hidden" name="id" value="<?= e($r['id']) ?>">
+                                    <button type="submit" class="btn btn-danger btn-sm"><?= e(t('common.delete')) ?></button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                 <?php endforeach; ?>

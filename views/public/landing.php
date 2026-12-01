@@ -93,7 +93,34 @@
     </div>
 </section>
 
-<section class="section section-alt" id="how">
+<section class="section section-alt" id="seo">
+    <div class="container">
+        <div class="seo-feature">
+            <div class="seo-feature-copy">
+                <span class="hero-badge">🔍 <?= e(t('seo.indexed')) ?></span>
+                <h2><?= e(t('seo.title')) ?></h2>
+                <p><?= e(t('seo.desc')) ?></p>
+                <a class="btn btn-primary" href="<?= url('contact') ?>"><?= e(t('hero.cta_primary')) ?></a>
+            </div>
+            <div class="seo-feature-visual" aria-hidden="true">
+                <div class="seo-card seo-card-1">
+                    <span class="seo-card-url">meklti.tn/r/le-gourmet</span>
+                    <span class="seo-card-title">Le Gourmet — Restaurant à Sfax</span>
+                    <span class="seo-card-link">https://meklti.tn/r/le-gourmet</span>
+                    <span class="seo-card-desc">Cuisine tunisienne et méditerranéenne...</span>
+                </div>
+                <div class="seo-card seo-card-2">
+                    <span class="seo-card-url">meklti.tn/r/da-pietro</span>
+                    <span class="seo-card-title">Da Pietro — Pizzeria à Tunis</span>
+                    <span class="seo-card-link">https://meklti.tn/r/da-pietro</span>
+                    <span class="seo-card-desc">Pizza napolitaine au feu de bois...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="how">
     <div class="container">
         <div class="section-head">
             <h2><?= e(t('how.title')) ?></h2>

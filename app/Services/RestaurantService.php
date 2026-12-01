@@ -40,6 +40,50 @@ class RestaurantService
         return $this->restaurants->findWhere(fn($r) => mb_strtolower($r['slug'] ?? '') === mb_strtolower($slug));
     }
 
+    // ─── Plans ───────────────────────────────────────────────────────────
+    // trial   → 1 month from onboarding finish (or registration)
+    // annual  → 1 year from the moment the admin upgrades
+
+    public const PLAN_DURATIONS = ['trial' => 30, 'annual' => 365];
+
+    /** Grant/extend a plan; starts now (or extends an unexpired plan). */
+    public function grantPlan(string $restaurantId, string $plan): bool
+    {
+        $days = self::PLAN_DURATIONS[$plan] ?? null;
+        if ($days === null)
+            return false;
+        $r = $this->get($restaurantId);
+        if (!$r)
+            return false;
+        $base = time();
+        if (!empty($r['planExpiresAt'])) {
+            $current = strtotime($r['planExpiresAt']);
+            if ($current > $base) // extend an unexpired plan
+                $base = $current;
+        }
+        return $this->update($restaurantId, [
+            'plan' => $plan,
+            'planStartedAt' => gmdate('c'),
+            'planExpiresAt' => gmdate('c', $base + $days * 86400),
+        ]);
+    }
+
+    /** Plan is active when not expired. Restaurants without a plan field yet
+     *  (legacy) count as active to avoid locking existing pages. */
+    public function planActive(array $r): bool
+    {
+        if (!isset($r['planExpiresAt']))
+            return true; // legacy restaurant — grandfathered
+        return strtotime($r['planExpiresAt']) > time();
+    }
+
+    public function planDaysLeft(array $r): ?int
+    {
+        if (!isset($r['planExpiresAt']))
+            return null;
+        return max(0, (int) ceil((strtotime($r['planExpiresAt']) - time()) / 86400));
+    }
+
     public function get(string $id): ?array
     {
         return $this->restaurants->find($id);

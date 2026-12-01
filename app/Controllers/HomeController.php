@@ -4,6 +4,7 @@ class HomeController
 {
     public function landing(): void
     {
+        VisitCounter::track('');
         View::render('public/landing', ['title' => APP_NAME . ' — ' . APP_TAGLINE], 'layouts/landing.php');
     }
 

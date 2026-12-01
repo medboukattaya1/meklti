@@ -18,11 +18,20 @@ class AdminController
         $users = $this->auth->all();
         $owners = array_values(array_filter($users, fn($u) => ($u['role'] ?? '') === 'owner'));
         $restaurants = $this->restaurants->all();
+        // map restaurant id → name for the visit stats table
+        $restaurantNames = [];
+        foreach ($restaurants as $r)
+            $restaurantNames[$r['id']] = $r['name'];
         View::render('admin/overview', [
             'title' => t('admin.panel'),
             'owners' => $owners,
             'restaurants' => $restaurants,
             'invitations' => $this->invitations->all(),
+            'visitTotal' => VisitCounter::total(),
+            'visitToday' => VisitCounter::today(),
+            'visitChart' => VisitCounter::last7days(),
+            'visitTop' => VisitCounter::topRestaurants(),
+            'restaurantNames' => $restaurantNames,
         ], 'layouts/admin.php');
     }
 
@@ -165,6 +174,19 @@ class AdminController
             flash('success', t('dash.deleted'));
         }
         redirect('admin/users');
+    }
+
+    /** Admin updates a restaurant's plan (trial or annual). */
+    public function updatePlan(): void
+    {
+        $id = (string) ($_POST['id'] ?? '');
+        $plan = (string) ($_POST['plan'] ?? '');
+        if ($this->restaurants->get($id) && $this->restaurants->grantPlan($id, $plan)) {
+            flash('success', t('admin.plan_updated'));
+        } else {
+            flash('error', t('admin.plan_invalid'));
+        }
+        redirect('admin/restaurants');
     }
 
     /** Leave "editing another restaurant" mode and go back to the admin panel. */

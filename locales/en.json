@@ -342,6 +342,19 @@
     "users": "Users",
     "restaurants": "Restaurants",
     "invitations": "Invitations",
+    "plan": "Plan",
+    "plan_trial": "1-month trial",
+    "plan_annual": "Annual (1 year)",
+    "plan_legacy": "Unlimited plan (legacy)",
+    "plan_update": "Update",
+    "plan_updated": "Restaurant plan updated.",
+    "plan_invalid": "Invalid plan.",
+    "plan_days": ":days days left",
+    "visits_today": "Visits today",
+    "visits_total": "Total visits",
+    "visits_week": "Visitors — last 7 days",
+    "visits_top": "Most visited pages (30 days)",
+    "no_visits": "No visits recorded yet.",
     "settings": "Settings",
     "owners": "Owners",
     "pending_invitations": "Pending invitations",
@@ -411,5 +424,10 @@
     "404_desc": "The link you followed does not exist or has moved.",
     "500_title": "Server error",
     "500_desc": "An unexpected error occurred. Please try again later."
+  },
+  "seo": {
+    "indexed": "Page indexed by Google",
+    "title": "Your pages indexed on Google",
+    "desc": "Every restaurant created with Meklti gets its own SEO-optimized web page: titles, descriptions, structured data (schema.org) and an automatic sitemap. Your page appears in search results — and if the restaurant is deactivated or deleted, it is removed from the index automatically."
   }
 }

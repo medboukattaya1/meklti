@@ -111,6 +111,24 @@ body.nav-open { overflow: hidden; }
 .usage-card h3 { padding: 1.1rem 1.3rem 0; font-size: 1.05rem; }
 .usage-card p { padding: .35rem 1.3rem 1.4rem; margin: 0; color: var(--text-2); font-size: .9rem; line-height: 1.55; }
 
+/* SEO feature section */
+.seo-feature { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+.seo-feature-copy h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); letter-spacing: -.02em; margin: .8rem 0 .7rem; }
+.seo-feature-copy p { color: var(--text-2); font-size: 1.02rem; line-height: 1.65; max-width: 50ch; }
+.seo-feature-copy .btn { margin-top: 1.3rem; }
+.seo-feature-visual { position: relative; height: 300px; }
+.seo-card {
+    position: absolute; width: min(400px, 92%); background: #fff; border: 1px solid var(--border);
+    border-radius: 14px; padding: 1rem 1.2rem; box-shadow: var(--shadow-lg);
+    display: flex; flex-direction: column; gap: .3rem;
+}
+.seo-card-1 { top: 8px; inset-inline-start: 0; transform: rotate(-1.5deg); }
+.seo-card-2 { bottom: 8px; inset-inline-end: 0; transform: rotate(1.5deg); }
+.seo-card-url { color: #1a6b2f; font-size: .78rem; }
+.seo-card-title { color: #1b4fd8; font-size: 1.08rem; font-weight: 600; text-decoration: underline; }
+.seo-card-link { color: #1a6b2f; font-size: .78rem; }
+.seo-card-desc { color: var(--text-2); font-size: .88rem; margin-top: .15rem; }
+
 /* Steps */
 .steps-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; counter-reset: step; }
 .step-card { background: #fff; border-radius: var(--radius); border: 1px solid var(--border); padding: 1.7rem 1.4rem; box-shadow: var(--shadow); }
@@ -185,6 +203,8 @@ body.nav-open { overflow: hidden; }
     .hero-visual { order: -1; }
     .features-grid { grid-template-columns: repeat(2, 1fr); }
     .usage-grid { grid-template-columns: 1fr; }
+    .seo-feature { grid-template-columns: 1fr; }
+    .seo-feature-visual { display: none; }
     .steps-grid { grid-template-columns: 1fr; }
     .footer-grid { grid-template-columns: 1fr 1fr; }
 }

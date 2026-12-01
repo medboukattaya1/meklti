@@ -25,6 +25,7 @@ foreach ([
     SERVICES_PATH . '/RestaurantService.php',
     SERVICES_PATH . '/MenuService.php',
     SERVICES_PATH . '/Mailer.php',
+    SERVICES_PATH . '/VisitCounter.php',
     SERVICES_PATH . '/InvitationMailer.php',
     MIDDLEWARE_PATH . '/AuthMiddleware.php',
     MIDDLEWARE_PATH . '/AdminMiddleware.php',
@@ -77,6 +78,16 @@ if (preg_match('#^(assets|uploads)/#', $path)) {
     exit;
 }
 
+// sitemap.xml — dynamic: static pages + every indexable restaurant page
+if ($path === 'sitemap.xml' && $method === 'GET') {
+    (new PublicController())->sitemap();
+}
+// robots.txt — crawl rules + sitemap pointer
+if ($path === 'robots.txt') {
+    header('Content-Type: text/plain; charset=UTF-8');
+    echo "User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /dashboard\nDisallow: /login\nDisallow: /onboarding\n\nSitemap: " . rtrim(BASE_URL, '/') . "/sitemap.xml\n";
+    exit;
+}
 // language switch (no CSRF needed)
 if ($path === 'lang') {
     (new HomeController())->setLocale();
@@ -280,6 +291,9 @@ try {
             break;
         case $path === 'admin/restaurants/edit' && $method === 'POST':
             AdminMiddleware::handle(); CsrfMiddleware::handle(); (new AdminController())->editRestaurant();
+            break;
+        case $path === 'admin/restaurants/plan' && $method === 'POST':
+            AdminMiddleware::handle(); CsrfMiddleware::handle(); (new AdminController())->updatePlan();
             break;
         case $path === 'admin/users/delete' && $method === 'POST':
             AdminMiddleware::handle(); CsrfMiddleware::handle(); (new AdminController())->deleteUser();

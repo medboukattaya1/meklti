@@ -345,6 +345,19 @@
     "users": "Utilisateurs",
     "restaurants": "Restaurants",
     "invitations": "Invitations",
+    "plan": "Plan",
+    "plan_trial": "Essai 1 mois",
+    "plan_annual": "Annuel 1 an",
+    "plan_legacy": "Plan illimité (ancien)",
+    "plan_update": "Mettre à jour",
+    "plan_updated": "Plan du restaurant mis à jour.",
+    "plan_invalid": "Plan invalide.",
+    "plan_days": ":days jours restants",
+    "visits_today": "Visites aujourd’hui",
+    "visits_total": "Visites totales",
+    "visits_week": "Visiteurs — 7 derniers jours",
+    "visits_top": "Pages les plus visitées (30 jours)",
+    "no_visits": "Aucune visite enregistrée pour le moment.",
     "settings": "Paramètres",
     "owners": "Propriétaires",
     "pending_invitations": "Invitations en attente",
@@ -414,5 +427,10 @@
     "404_desc": "Le lien que vous avez suivi n'existe pas ou a été déplacé.",
     "500_title": "Erreur serveur",
     "500_desc": "Une erreur inattendue est survenue. Réessayez plus tard."
+  },
+  "seo": {
+    "indexed": "Page indexée par Google",
+    "title": "Vos pages référencées sur Google",
+    "desc": "Chaque restaurant créé par Meklti a sa propre page web optimisée pour le référencement Google : titres, descriptions, données structurées (schema.org) et sitemap automatique. Votre page apparaît dans les résultats de recherche — et si le restaurant est désactivé ou supprimé, elle est retirée de l'index automatiquement."
   }
 }

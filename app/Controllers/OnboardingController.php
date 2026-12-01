@@ -23,6 +23,8 @@ class OnboardingController
                 flash('error', t('dash.error'));
                 redirect('');
             }
+            // New restaurants start with the free 1-month trial plan.
+            $this->restaurants->grantPlan($r['id'], 'trial');
         }
         $step = max(1, min(6, (int) ($r['onboardingStep'] ?? 1)));
         redirect('onboarding/step/' . $step);
