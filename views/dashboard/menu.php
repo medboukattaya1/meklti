@@ -6,6 +6,10 @@
             <?= e(t('menu.add_category')) ?></button>
     </div>
 
+    <input type="search" id="menuSearch" class="users-search" autocomplete="off"
+        placeholder="🔍 <?= e(t('menu.search_items')) ?>" aria-label="<?= e(t('menu.search_items')) ?>"
+        style="margin-bottom: 1rem;">
+
     <?php if (empty($categories)): ?>
         <div class="empty-state">
             <span class="empty-icon">🍽️</span>
@@ -17,7 +21,10 @@
     <?php else: ?>
         <div class="menu-columns" id="menuColumns">
             <?php foreach ($categories as $cat): ?>
-                <section class="menu-cat" data-id="<?= e($cat['id']) ?>">
+                <?php
+                $catHay = mb_strtolower($cat['name'] . ' ' . implode(' ', array_column($grouped[$cat['id']] ?? [], 'name')) . ' ' . implode(' ', array_column($grouped[$cat['id']] ?? [], 'description')));
+                ?>
+                <section class="menu-cat" data-id="<?= e($cat['id']) ?>" data-search="<?= e($catHay) ?>">
                     <div class="menu-cat-head">
                         <span class="drag-handle" title="<?= e(t('menu.drag')) ?>">⠿</span>
                         <h2 class="<?= empty($cat['active']) ? 'inactive' : '' ?>"><?= e($cat['name']) ?></h2>
@@ -35,7 +42,8 @@
                     <?php else: ?>
                         <div class="menu-items" data-category="<?= e($cat['id']) ?>">
                             <?php foreach ($grouped[$cat['id']] as $item): ?>
-                                <article class="menu-item" data-id="<?= e($item['id']) ?>">
+                                <article class="menu-item" data-id="<?= e($item['id']) ?>"
+                                    data-search="<?= e(mb_strtolower($item['name'] . ' ' . ($item['description'] ?? ''))) ?>">
                                     <span class="drag-handle" title="<?= e(t('menu.drag')) ?>">⠿</span>
                                     <?php if (!empty($item['image'])): ?>
                                         <img class="menu-item-img" src="<?= url($item['image']) ?>" alt="">

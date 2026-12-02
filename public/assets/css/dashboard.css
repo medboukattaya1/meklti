@@ -189,3 +189,156 @@
     .welcome-card { flex-direction: column; text-align: center; }
     .menu-item { flex-wrap: wrap; }
 }
+
+/* Account page (email + password change) */
+.account-section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border, rgba(0, 0, 0, 0.08));
+}
+
+/* Admin inline password reset */
+.admin-reset-form {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+}
+.admin-reset-input {
+    width: 11rem;
+    padding: 0.35rem 0.6rem;
+    border: 1px solid var(--border, rgba(0, 0, 0, 0.15));
+    border-radius: 6px;
+    font-size: 0.85rem;
+}
+
+/* ── Admin users page: card grid ───────────────────────────── */
+.users-page .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+.users-count-badge {
+    font-size: 0.85rem;
+}
+.users-search {
+    width: 100%;
+    padding: 0.6rem 0.9rem;
+    border: 1.5px solid var(--border, rgba(0, 0, 0, 0.12));
+    border-radius: 999px;
+    font: 500 0.95rem var(--font);
+    background: var(--surface-2, rgba(0, 0, 0, 0.02));
+}
+.users-search:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: #fff;
+}
+
+.users-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1rem;
+}
+.user-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+.user-card[hidden] {
+    display: none;
+}
+.user-card-top {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+}
+.user-card-id {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+}
+.user-card-name {
+    font-size: 1rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.user-card-email {
+    font-size: 0.82rem;
+    color: var(--muted, #777);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.user-avatar {
+    flex: none;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font: 700 1.15rem var(--font);
+    color: #fff;
+    background: var(--primary, #e05a2b);
+}
+.user-avatar-admin {
+    background: var(--warning, #d97706);
+}
+
+.user-card-restaurants {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+.user-restaurant-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.7rem;
+    border-radius: 10px;
+    background: var(--surface-2, rgba(0, 0, 0, 0.03));
+    font-size: 0.88rem;
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.15s;
+}
+.user-restaurant-link:hover {
+    background: var(--surface-3, rgba(0, 0, 0, 0.07));
+}
+.user-card-meta {
+    border-top: 1px solid var(--border, rgba(0, 0, 0, 0.08));
+    padding-top: 0.55rem;
+}
+.user-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+    margin-top: auto;
+}
+.user-card-actions .push-end {
+    margin-inline-start: auto;
+}
+.user-reset-form {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+.admin-reset-input {
+    width: 11rem;
+    padding: 0.35rem 0.6rem;
+    border: 1px solid var(--border, rgba(0, 0, 0, 0.15));
+    border-radius: 6px;
+    font-size: 0.85rem;
+}
+.users-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--muted, #777);
+    padding: 2rem 0;
+}

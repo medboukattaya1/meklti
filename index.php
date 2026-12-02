@@ -25,6 +25,7 @@ foreach ([
     SERVICES_PATH . '/RestaurantService.php',
     SERVICES_PATH . '/MenuService.php',
     SERVICES_PATH . '/Mailer.php',
+    SERVICES_PATH . '/PasswordResetService.php',
     SERVICES_PATH . '/VisitCounter.php',
     SERVICES_PATH . '/InvitationMailer.php',
     MIDDLEWARE_PATH . '/AuthMiddleware.php',
@@ -107,6 +108,21 @@ try {
             CsrfMiddleware::handle();
             (new HomeController())->loginSubmit();
             break;
+        case $path === 'forgot-password' && $method === 'GET':
+            (new HomeController())->forgotForm();
+            break;
+        case $path === 'forgot-password' && $method === 'POST':
+            CsrfMiddleware::handle();
+            (new HomeController())->forgotSubmit();
+            break;
+        case $path === 'reset-password' && $method === 'GET':
+            (new HomeController())->resetForm();
+            break;
+        case $path === 'reset-password' && $method === 'POST':
+            CsrfMiddleware::handle();
+            (new HomeController())->resetSubmit();
+            break;
+
         case $path === 'logout':
             (new HomeController())->logout();
             break;
@@ -174,6 +190,16 @@ try {
             } else {
                 (new RestaurantController())->appearanceForm();
             }
+            break;
+        case $path === 'dashboard/account':
+            AuthMiddleware::handle();
+            (new RestaurantController())->accountForm();
+            break;
+        case $path === 'dashboard/account/email' && $method === 'POST':
+            AuthMiddleware::handle(); CsrfMiddleware::handle(); (new RestaurantController())->emailSave();
+            break;
+        case $path === 'dashboard/account/password' && $method === 'POST':
+            AuthMiddleware::handle(); CsrfMiddleware::handle(); (new RestaurantController())->passwordSave();
             break;
         case $path === 'dashboard/settings':
             AuthMiddleware::handle();
@@ -300,6 +326,18 @@ try {
             break;
         case $path === 'admin/users/delete' && $method === 'POST':
             AdminMiddleware::handle(); CsrfMiddleware::handle(); (new AdminController())->deleteUser();
+            break;
+        case $path === 'admin/account':
+            AdminMiddleware::handle(); (new AdminController())->accountForm();
+            break;
+        case $path === 'admin/account/email' && $method === 'POST':
+            AdminMiddleware::handle(); CsrfMiddleware::handle(); (new AdminController())->emailSave();
+            break;
+        case $path === 'admin/account/password' && $method === 'POST':
+            AdminMiddleware::handle(); CsrfMiddleware::handle(); (new AdminController())->passwordSave();
+            break;
+        case $path === 'admin/users/reset-password' && $method === 'POST':
+            AdminMiddleware::handle(); CsrfMiddleware::handle(); (new AdminController())->resetUserPassword();
             break;
         case $path === 'admin/exit-restaurant':
             AdminMiddleware::handle(); (new AdminController())->exitRestaurant();

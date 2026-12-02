@@ -69,6 +69,27 @@ class AuthService
         return $user;
     }
 
+    /** Update arbitrary fields of a user (email, name, password...). */
+    public function update(string $id, array $changes): bool
+    {
+        if (isset($changes['email']))
+            $changes['email'] = mb_strtolower(trim($changes['email']));
+        if (isset($changes['password']))
+            $changes['password'] = password_hash($changes['password'], PASSWORD_DEFAULT);
+        return $this->users->update($id, $changes);
+    }
+
+    /** Verify a user's current password. */
+    public function verifyPassword(array $user, string $password): bool
+    {
+        return $user !== null && password_verify($password, $user['password'] ?? '');
+    }
+
+    public function find(string $id): ?array
+    {
+        return $this->users->find($id);
+    }
+
     public function all(): array
     {
         return $this->users->all();

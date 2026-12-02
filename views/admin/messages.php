@@ -6,7 +6,13 @@
     <?php if (empty($messages)): ?>
             <p class="muted"><?= e(t('admin.no_messages')) ?></p>
     <?php else: ?>
-            <table class="data-table">
+            <input type="search" class="js-row-search users-search"
+                data-target="#messagesTable tbody tr"
+                data-empty="<?= e(t('admin.search_no_result')) ?>"
+                placeholder="🔍 <?= e(t('admin.search_messages')) ?>"
+                aria-label="<?= e(t('admin.search_messages')) ?>"
+                style="margin-bottom: 0.75rem;">
+            <table class="data-table" id="messagesTable">
                 <thead>
                     <tr>
                         <th><?= e(t('contact.name')) ?></th>
@@ -19,7 +25,7 @@
                 </thead>
                 <tbody>
                     <?php foreach ($messages as $m): ?>
-                            <tr>
+                            <tr data-search="<?= e(mb_strtolower(($m['name'] ?? '') . ' ' . ($m['email'] ?? '') . ' ' . ($m['subject'] ?? '') . ' ' . ($m['message'] ?? ''))) ?>">
                                 <td><?= e($m['name'] ?? '—') ?></td>
                                 <td><a href="mailto:<?= e($m['email'] ?? '') ?>"><?= e($m['email'] ?? '—') ?></a></td>
                                 <td><?= e($m['subject'] ?: '—') ?></td>

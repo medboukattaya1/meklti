@@ -30,10 +30,18 @@
 <?php endif; ?>
 
 <div class="card">
+    <?php if (!empty($invitations)): ?>
+        <input type="search" class="js-row-search users-search"
+            data-target="#invitationsTable tbody tr"
+            data-empty="<?= e(t('admin.search_no_result')) ?>"
+            placeholder="🔍 <?= e(t('admin.search_invitations')) ?>"
+            aria-label="<?= e(t('admin.search_invitations')) ?>"
+            style="margin-bottom: 0.75rem;">
+    <?php endif; ?>
     <?php if (empty($invitations)): ?>
         <p class="muted"><?= e(t('admin.no_invitations')) ?></p>
     <?php else: ?>
-        <table class="data-table">
+        <table class="data-table" id="invitationsTable">
             <thead>
                 <tr>
                     <th><?= e(t('fields.email')) ?></th>
@@ -50,7 +58,7 @@
                     $st = $svc->statusOf($inv);
                     $link = $svc->linkFor($inv);
                     ?>
-                    <tr>
+                    <tr data-search="<?= e(mb_strtolower(($inv['email'] ?? '') . ' ' . ($inv['restaurantName'] ?? '') . ' ' . $st . ' ' . ($inv['token'] ?? ''))) ?>">
                         <td><?= e($inv['email'] ?: '—') ?></td>
                         <td><?= e($inv['restaurantName'] ?: '—') ?></td>
                         <td><span

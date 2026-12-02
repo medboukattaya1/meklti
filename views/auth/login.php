@@ -23,6 +23,9 @@
             <button type="submit" class="btn btn-primary btn-block"><?= e(t('auth.login')) ?></button>
         </form>
         <p class="auth-alt">
+            <a href="<?= url('forgot-password') ?>"><?= e(t('auth.forgot')) ?>?</a>
+        </p>
+        <p class="auth-alt">
             <?= e(t('auth.no_account')) ?>
             <a href="<?= url('contact') ?>"><?= e(t('auth.request_invitation')) ?></a>
         </p>

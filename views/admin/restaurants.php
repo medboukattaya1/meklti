@@ -1,9 +1,16 @@
 <div class="card">
-    <h1><?= e(t('admin.restaurants')) ?></h1>
+    <div class="card-head">
+        <h1><?= e(t('admin.restaurants')) ?></h1>
+        <input type="search" class="js-row-search users-search"
+            data-target="#restaurantsTable tbody tr"
+            data-empty="<?= e(t('admin.search_no_result')) ?>"
+            placeholder="🔍 <?= e(t('admin.search_restaurants')) ?>"
+            aria-label="<?= e(t('admin.search_restaurants')) ?>">
+    </div>
     <?php if (empty($restaurants)): ?>
         <p class="muted"><?= e(t('admin.no_restaurants')) ?></p>
     <?php else: ?>
-        <table class="data-table">
+        <table class="data-table" id="restaurantsTable">
             <thead>
                 <tr>
                     <th><?= e(t('fields.name')) ?></th>
@@ -21,7 +28,7 @@
                 }
                 foreach ($restaurants as $r):
                     $owner = $userIndex[$r['ownerId']] ?? null; ?>
-                    <tr>
+                    <tr data-search="<?= e(mb_strtolower($r['name'] . ' ' . ($r['city'] ?? '') . ' ' . ($owner['name'] ?? '') . ' ' . ($owner['email'] ?? ''))) ?>">
                         <td><?= e($r['name']) ?></td>
                         <td><?= e($r['city'] ?? '—') ?></td>
                         <td><?= e($owner['name'] ?? '—') ?><br><span class="muted small"><?= e($owner['email'] ?? '') ?></span>

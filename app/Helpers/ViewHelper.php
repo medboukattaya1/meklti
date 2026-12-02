@@ -38,5 +38,6 @@ function dashboard_nav(string $active): array
         ['path' => 'dashboard/qr', 'key' => 'nav.qr', 'icon' => '📱'],
         ['path' => 'dashboard/appearance', 'key' => 'nav.appearance', 'icon' => '🎨'],
         ['path' => 'dashboard/settings', 'key' => 'nav.settings', 'icon' => '⚙️'],
+        ['path' => 'dashboard/account', 'key' => 'account.title', 'icon' => '👤'],
     ];
 }

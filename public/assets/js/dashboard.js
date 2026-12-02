@@ -222,3 +222,107 @@
       "</p><section class=\"service\"><strong>" + printEscape(T.serviceTitle) + "</strong><p>" + printEscape(T.serviceText) + "</p></section><footer class=\"footer\">" + printEscape(T.footer) + "</footer></main></body></html>";
   });
 })();
+
+// ── Admin users page: live search + inline reset toggle ──────
+(function () {
+  var search = document.getElementById('userSearch');
+  var grid = document.getElementById('usersGrid');
+  if (search && grid) {
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.user-card'));
+    search.addEventListener('input', function () {
+      var q = search.value.trim().toLowerCase();
+      var shown = 0;
+      cards.forEach(function (card) {
+        var hay = card.getAttribute('data-search') || '';
+        var show = q === '' || hay.indexOf(q) !== -1;
+        card.hidden = !show;
+        if (show) shown++;
+      });
+      var empty = grid.querySelector('.users-empty');
+      if (shown === 0 && !empty) {
+        empty = document.createElement('p');
+        empty.className = 'users-empty';
+        grid.appendChild(empty);
+      }
+      if (empty) empty.textContent = shown === 0 ? '—' : '';
+    });
+
+    // close any open reset form when opening another one
+    grid.addEventListener('click', function (e) {
+      var toggle = e.target.closest('.user-reset-toggle');
+      if (toggle) {
+        var card = toggle.closest('.user-card');
+        var form = card.querySelector('.user-reset-form');
+        var wasHidden = form.hidden;
+        grid.querySelectorAll('.user-reset-form').forEach(function (f) { f.hidden = true; });
+        if (wasHidden) {
+          form.hidden = false;
+          form.querySelector('input[type=password]').focus();
+        }
+      } else if (e.target.closest('.user-reset-cancel')) {
+        e.target.closest('.user-card').querySelector('.user-reset-form').hidden = true;
+      }
+    });
+  }
+})();
+
+// ── Generic live table/row search ─────────────────────────────
+// Usage: <input class="js-row-search" data-target="#myTable tbody tr, .my-cards .card">
+// Elements to filter need a data-search="haystack" attribute.
+(function () {
+  function wire(input) {
+    var targets = document.querySelectorAll(input.getAttribute('data-target'));
+    var emptyNote = null;
+    var emptyText = input.getAttribute('data-empty') || '';
+    input.addEventListener('input', function () {
+      var q = input.value.trim().toLowerCase();
+      var shown = 0;
+      targets.forEach(function (el) {
+        var hay = el.getAttribute('data-search');
+        if (hay === null) return; // rows without data-search are always shown
+        var show = q === '' || hay.toLowerCase().indexOf(q) !== -1;
+        el.hidden = show ? false : true;
+        if (show) shown++;
+      });
+      if (emptyText) {
+        if (shown === 0) {
+          if (!emptyNote || !emptyNote.isConnected) {
+            emptyNote = document.createElement('p');
+            emptyNote.className = 'muted search-empty';
+            emptyNote.textContent = emptyText;
+            input.closest('.card').appendChild(emptyNote);
+          }
+        } else if (emptyNote) {
+          emptyNote.remove();
+        }
+      }
+    });
+  }
+  document.querySelectorAll('.js-row-search').forEach(wire);
+})();
+
+// ── Menu page search: filter items + hide empty categories ───
+(function () {
+  var search = document.getElementById('menuSearch');
+  if (!search) return;
+  var columns = document.getElementById('menuColumns');
+  if (!columns) return;
+  search.addEventListener('input', function () {
+    var q = search.value.trim().toLowerCase();
+    columns.querySelectorAll('.menu-cat').forEach(function (cat) {
+      var catMatch = q === '' || (cat.getAttribute('data-search') || '').indexOf(q) !== -1;
+      var visibleItems = 0;
+      cat.querySelectorAll('.menu-item').forEach(function (item) {
+        var hay = item.getAttribute('data-search') || '';
+        var show = q === '' || hay.indexOf(q) !== -1;
+        item.hidden = !show;
+        if (show) visibleItems++;
+      });
+      // show the category if it matches by name, or if any item matches
+      cat.hidden = !(catMatch || visibleItems > 0);
+      var noItems = cat.querySelector('.menu-cat-head + p');
+      if (q !== '' && !catMatch && visibleItems > 0 && noItems) noItems.hidden = true;
+      else if (noItems) noItems.hidden = false;
+    });
+  });
+})();

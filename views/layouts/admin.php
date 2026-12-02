@@ -8,6 +8,7 @@ $nav = [
     ['path' => 'admin/invitations', 'key' => 'admin.invitations'],
     ['path' => 'admin/messages', 'key' => 'admin.messages'],
     ['path' => 'admin/settings', 'key' => 'admin.settings'],
+    ['path' => 'admin/account', 'key' => 'account.title'],
 ];
 ?>
 <!DOCTYPE html>

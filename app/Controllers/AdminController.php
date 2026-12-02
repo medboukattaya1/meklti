@@ -171,6 +171,95 @@ class AdminController
         redirect('admin/restaurants');
     }
 
+    /** Admin's own account (email + password). */
+    public function accountForm(): void
+    {
+        View::render('admin/account', [
+            'title' => t('account.title'),
+            'user' => current_user(),
+            'errors' => [],
+        ], 'layouts/admin.php');
+    }
+
+    /** Change own email — requires the current password. */
+    public function emailSave(): void
+    {
+        $user = current_user();
+        $email = mb_strtolower(trim((string) ($_POST['email'] ?? '')));
+        $password = (string) ($_POST['password'] ?? '');
+        $errors = [];
+
+        if ($msg = ValidationHelper::email($email))
+            $errors['email'] = $msg;
+        elseif ($email !== $user['email'] && $this->auth->findByEmail($email))
+            $errors['email'] = t('validation.email_taken');
+        if (!$this->auth->verifyPassword($user, $password))
+            $errors['password'] = t('account.wrong_password');
+
+        if ($errors) {
+            View::render('admin/account', [
+                'title' => t('account.title'),
+                'user' => $user,
+                'errors' => $errors,
+            ], 'layouts/admin.php');
+            return;
+        }
+
+        $this->auth->update($user['id'], ['email' => $email]);
+        flash('success', t('account.email_changed'));
+        redirect('admin/account');
+    }
+
+    /** Change own password — requires the current password. */
+    public function passwordSave(): void
+    {
+        $user = current_user();
+        $current = (string) ($_POST['current_password'] ?? '');
+        $new = (string) ($_POST['new_password'] ?? '');
+        $confirm = (string) ($_POST['new_password_confirm'] ?? '');
+        $errors = [];
+
+        if (!$this->auth->verifyPassword($user, $current))
+            $errors['current_password'] = t('account.wrong_password');
+        if ($msg = ValidationHelper::password($new))
+            $errors['new_password'] = $msg;
+        if ($new !== $confirm)
+            $errors['new_password_confirm'] = t('validation.password_match');
+        if (!$errors && $this->auth->verifyPassword($user, $new))
+            $errors['new_password'] = t('account.same_password');
+
+        if ($errors) {
+            View::render('admin/account', [
+                'title' => t('account.title'),
+                'user' => $user,
+                'errors' => $errors,
+            ], 'layouts/admin.php');
+            return;
+        }
+
+        $this->auth->update($user['id'], ['password' => $new]);
+        flash('success', t('account.password_changed'));
+        redirect('admin/account');
+    }
+
+    /** Admin resets any user's password without knowing the old one. */
+    public function resetUserPassword(): void
+    {
+        $id = (string) ($_POST['id'] ?? '');
+        $new = (string) ($_POST['new_password'] ?? '');
+        $user = $this->auth->find($id);
+
+        if (!$user || ($user['role'] ?? '') === 'admin') {
+            flash('error', t('auth.forbidden'));
+        } elseif ($msg = ValidationHelper::password($new)) {
+            flash('error', $msg);
+        } else {
+            $this->auth->update($id, ['password' => $new]);
+            flash('success', t('admin.password_reset_ok', ['name' => $user['name']]));
+        }
+        redirect('admin/users');
+    }
+
     public function deleteUser(): void
     {
         $id = (string) ($_POST['id'] ?? '');
