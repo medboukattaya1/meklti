@@ -29,3 +29,21 @@ mb_internal_encoding('UTF-8');
 
 // ─── Database (MariaDB via DDEV) ─────────────────────────────────────────
 require_once APP_PATH . '/Services/Database.php';
+
+// ─── Auto-migration (temporary) ─────────────────────────────────────────
+// Creates any missing tables (e.g. password_resets) on first page load.
+// REMOVE this block once the production schema is up to date.
+try {
+    Database::pdo()->exec("CREATE TABLE IF NOT EXISTS password_resets (
+        id VARCHAR(64) PRIMARY KEY,
+        email VARCHAR(191) NOT NULL,
+        token_hash CHAR(64) NOT NULL,
+        expires_at DATETIME NOT NULL,
+        used TINYINT(1) NOT NULL DEFAULT 0,
+        created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        UNIQUE KEY uniq_resets_token (token_hash),
+        KEY idx_resets_email (email, expires_at)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+} catch (Throwable $e) {
+    error_log('[meklti] auto-migration failed: ' . $e->getMessage());
+}
