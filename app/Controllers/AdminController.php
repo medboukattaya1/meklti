@@ -120,6 +120,17 @@ class AdminController
         redirect('admin/invitations');
     }
 
+    public function deleteInvitation(): void
+    {
+        $id = (string) ($_POST['id'] ?? '');
+        if ($id && $this->invitations->delete($id)) {
+            flash('success', t('dash.deleted'));
+        } else {
+            flash('error', t('admin.invitation_cannot_delete'));
+        }
+        redirect('admin/invitations');
+    }
+
     public function toggleRestaurant(): void
     {
         $id = (string) ($_POST['id'] ?? '');

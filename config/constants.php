@@ -10,7 +10,8 @@ define('DEFAULT_CURRENCY', 'TND');
 
 define('SESSION_NAME', 'MEKLTI_SESS');
 define('CSRF_TOKEN_NAME', '_csrf');
-define('SESSION_IDLE_TIMEOUT', 7200); // seconds
+define('SESSION_IDLE_TIMEOUT', 2592000); // 30 days in seconds
+define('SESSION_LIFETIME', 2592000); // session cookie lifetime: 30 days
 
 define('UPLOAD_MAX_SIZE', 4 * 1024 * 1024); // 4 MB
 define('UPLOAD_ALLOWED_MIME', ['image/jpeg', 'image/png', 'image/webp']);

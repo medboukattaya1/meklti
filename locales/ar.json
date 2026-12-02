@@ -366,6 +366,8 @@
     "link_ready": "لينك الدعوة واجد",
     "copy_link": "انسخ اللينك",
     "revoke": "ألغي",
+    "invitation_delete_confirm": "تحذف الدعوة هاذي للأبد؟ المتدركش من بعد.",
+    "invitation_cannot_delete": "ما تنجمش تحذف الدعوة هاذي",
     "messages": "رسائل التواصل",
     "no_messages": "لا رسائل حاليا.",
     "invitation_created": "الدعوة تعملت",

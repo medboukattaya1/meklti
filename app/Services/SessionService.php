@@ -9,8 +9,10 @@ function session_boot(): void
         || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https')
         || (($_SERVER['SERVER_PORT'] ?? '') == '443');
     session_name(SESSION_NAME);
+    // keep server-side session data alive as long as the cookie lifetime
+    ini_set('session.gc_maxlifetime', (string) SESSION_LIFETIME);
     session_set_cookie_params([
-        'lifetime' => 0,
+        'lifetime' => SESSION_LIFETIME,
         'path' => '/',
         'domain' => '',
         'secure' => $https,

@@ -364,6 +364,8 @@
     "link_ready": "Invitation link ready",
     "copy_link": "Copy link",
     "revoke": "Revoke",
+    "invitation_delete_confirm": "Permanently delete this invitation? This cannot be undone.",
+    "invitation_cannot_delete": "This invitation cannot be deleted",
     "messages": "Contact messages",
     "no_messages": "No messages yet.",
     "invitation_created": "Invitation created",

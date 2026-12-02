@@ -367,6 +367,8 @@
     "link_ready": "Lien d'invitation prêt",
     "copy_link": "Copier le lien",
     "revoke": "Révoquer",
+    "invitation_delete_confirm": "Supprimer définitivement cette invitation ? Cette action est irréversible.",
+    "invitation_cannot_delete": "Impossible de supprimer cette invitation",
     "messages": "Messages de contact",
     "no_messages": "Aucun message pour le moment.",
     "invitation_created": "Invitation créée",

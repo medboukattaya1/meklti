@@ -68,6 +68,13 @@
                                     <button type="submit" class="btn btn-danger btn-sm"><?= e(t('admin.revoke')) ?></button>
                                 </form>
                             <?php endif; ?>
+                            <form method="post" action="<?= url('admin/invitations/delete') ?>" class="inline"
+                                onsubmit="return confirm('<?= e(t('admin.invitation_delete_confirm')) ?>');">
+                                <?= csrf_field() ?>
+                                <input type="hidden" name="id" value="<?= e($inv['id']) ?>">
+                                <button type="submit" class="btn btn-danger btn-sm"
+                                    title="<?= e(t('admin.delete')) ?>">🗑</button>
+                            </form>
                         </td>
                     </tr>
                 <?php endforeach; ?>

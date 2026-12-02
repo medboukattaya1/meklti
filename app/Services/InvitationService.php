@@ -63,6 +63,12 @@ class InvitationService
         return $this->invitations->update($id, ['status' => 'revoked']);
     }
 
+    /** Permanently delete an invitation record. */
+    public function delete(string $id): bool
+    {
+        return $this->invitations->delete($id);
+    }
+
     public function all(): array
     {
         $rows = $this->invitations->all();

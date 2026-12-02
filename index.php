@@ -283,6 +283,9 @@ try {
         case $path === 'admin/invitations/revoke' && $method === 'POST':
             AdminMiddleware::handle(); CsrfMiddleware::handle(); (new AdminController())->revokeInvitation();
             break;
+        case $path === 'admin/invitations/delete' && $method === 'POST':
+            AdminMiddleware::handle(); CsrfMiddleware::handle(); (new AdminController())->deleteInvitation();
+            break;
         case $path === 'admin/restaurants/toggle' && $method === 'POST':
             AdminMiddleware::handle(); CsrfMiddleware::handle(); (new AdminController())->toggleRestaurant();
             break;
