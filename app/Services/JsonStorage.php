@@ -19,6 +19,7 @@ class JsonStorage
         'invitations.json' => 'invitations',
         'settings.json' => 'settings',
         'contact_messages.json' => 'contact_messages',
+        'permanent_requests.json' => 'permanent_requests',
     ];
 
     private string $table;

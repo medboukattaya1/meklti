@@ -184,6 +184,20 @@
                 </ul>
                 <a class="btn btn-primary btn-lg" href="<?= url('contact') ?>"><?= e(t('hero.cta_primary')) ?></a>
             </article>
+            <article class="pricing-card pricing-card--permanent">
+                <div class="price-tag">
+                    <span class="price-amount">250<sup>DT</sup></span>
+                    <span class="price-period">∞ <?= e(t('pricing.permanent_period')) ?></span>
+                </div>
+                <h3><?= e(t('pricing.permanent_name')) ?></h3>
+                <ul class="pricing-list">
+                    <li><?= e(t('pricing.pm1')) ?></li>
+                    <li><?= e(t('pricing.pm2')) ?></li>
+                    <li><?= e(t('pricing.pm3')) ?></li>
+                    <li><?= e(t('pricing.pm4')) ?></li>
+                </ul>
+                <a class="btn btn-primary btn-lg" href="<?= url('contact') ?>"><?= e(t('hero.cta_primary')) ?></a>
+            </article>
         </div>
         <p class="pricing-note"><?= e(t('pricing.note')) ?></p>
     </div>

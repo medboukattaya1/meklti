@@ -35,7 +35,9 @@
                         </td>
                         <td>
                             <span class="badge <?= !empty($r['published']) && $svcRestaurants->planActive($r) ? 'badge-green' : 'badge-gray' ?>"><?= !empty($r['published']) ? e(t('dash.published')) : e(t('dash.unpublished')) ?></span>
-<?php $planLeft = $svcRestaurants->planDaysLeft($r); if ($planLeft !== null): ?>
+<?php $planLeft = $svcRestaurants->planDaysLeft($r); if (($r['plan'] ?? '') === 'permanent'): ?>
+                            <div class="muted small plan-info">∞ <?= e(t('admin.plan_permanent')) ?></div>
+<?php elseif ($planLeft !== null): ?>
                             <div class="muted small plan-info"><?= e(t('admin.plan_' . ($r['plan'] ?? 'trial'))) ?> · <?= e(t('admin.plan_days', ['days' => $planLeft])) ?></div>
 <?php else: ?>
                             <div class="muted small plan-info"><?= e(t('admin.plan_legacy')) ?></div>
@@ -52,6 +54,7 @@
                                     <select name="plan" class="plan-select" aria-label="<?= e(t('admin.plan')) ?>">
                                         <option value="trial"<?= ($r['plan'] ?? 'trial') === 'trial' ? ' selected' : '' ?>><?= e(t('admin.plan_trial')) ?></option>
                                         <option value="annual"<?= ($r['plan'] ?? '') === 'annual' ? ' selected' : '' ?>><?= e(t('admin.plan_annual')) ?></option>
+                                        <option value="permanent"<?= ($r['plan'] ?? '') === 'permanent' ? ' selected' : '' ?>><?= e(t('admin.plan_permanent')) ?></option>
                                     </select>
                                     <button type="submit" class="btn btn-ghost btn-sm"><?= e(t('admin.plan_update')) ?></button>
                                 </form>

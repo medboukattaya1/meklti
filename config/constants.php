@@ -13,10 +13,11 @@ define('CSRF_TOKEN_NAME', '_csrf');
 define('SESSION_IDLE_TIMEOUT', 2592000); // 30 days in seconds
 define('SESSION_LIFETIME', 2592000); // session cookie lifetime: 30 days
 
-define('UPLOAD_MAX_SIZE', 4 * 1024 * 1024); // 4 MB
+define('UPLOAD_MAX_SIZE', 6 * 1024 * 1024); // 6 MB
 define('UPLOAD_ALLOWED_MIME', ['image/jpeg', 'image/png', 'image/webp']);
 
 define('INVITATION_DEFAULT_TTL_DAYS', 14);
+define('PERMANENT_PLAN_PRICE', 250); // TND, one-time permanent subscription
 define('LOGIN_RATE_LIMIT_MAX', 6);
 define('LOGIN_RATE_LIMIT_WINDOW', 600); // seconds
 

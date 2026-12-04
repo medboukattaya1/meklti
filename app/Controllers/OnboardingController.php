@@ -118,6 +118,8 @@ class OnboardingController
         $email = trim((string) ($_POST['email'] ?? ''));
         if ($email && ($msg = ValidationHelper::email($email)))
             $errors['email'] = $msg;
+        elseif ($email && $this->restaurants->emailExists($email, $r['id']))
+            $errors['email'] = t('validation.email_taken');
         if ($errors) {
             View::render('onboarding/step2', ['title' => t('onb.step2'), 'r' => array_merge($r, $_POST), 'step' => 2, 'errors' => $errors], 'layouts/onboarding.php');
             return;

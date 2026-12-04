@@ -342,3 +342,20 @@
     color: var(--muted, #777);
     padding: 2rem 0;
 }
+
+/* Permanent subscription banner (owner dashboard) */
+.plan-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+.plan-banner-icon {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--primary, #e05a2b);
+}
+.plan-banner-permanent {
+    border-color: var(--primary, #e05a2b);
+}

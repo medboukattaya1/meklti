@@ -1,4 +1,16 @@
 {
+  "perm": {
+    "banner_title": "Votre abonnement",
+    "banner_desc": "Passez à l'abonnement permanent — un seul paiement, votre menu reste en ligne pour toujours.",
+    "upgrade_cta": "Permanent — 250 DT",
+    "request_confirm": "Demander l'abonnement permanent (250 DT) ? L'administrateur vous contactera pour le paiement.",
+    "request_sent": "Demande envoyée ! L'administrateur vous contactera pour le paiement de 250 DT.",
+    "active_title": "Abonnement permanent actif",
+    "active_desc": "Votre menu reste en ligne pour toujours. Aucun renouvellement nécessaire.",
+    "mail_subject": "Demande d'abonnement permanent",
+    "mail_body": "a demandé l'abonnement permanent",
+    "mail_cta": "Ouvrir le panneau admin"
+  },
   "account": {
     "title": "Mon compte",
     "help": "Modifiez votre email de connexion ou votre mot de passe.",
@@ -91,6 +103,12 @@
     "annual_name": "Abonnement annuel",
     "annual_period": "/ an",
     "annual_badge": "Le plus populaire",
+    "permanent_name": "Permanent",
+    "permanent_period": "paiement unique",
+    "pm1": "Tout le plan annuel",
+    "pm2": "N'expire jamais — aucun renouvellement",
+    "pm3": "Menu en ligne pour toujours",
+    "pm4": "Support prioritaire",
     "p1": "Fiche restaurant complète",
     "p2": "Plats illimités",
     "p3": "QR code",
@@ -373,6 +391,7 @@
     "plan": "Plan",
     "plan_trial": "Essai 1 mois",
     "plan_annual": "Annuel 1 an",
+    "plan_permanent": "Abonnement permanent",
     "plan_legacy": "Plan illimité (ancien)",
     "plan_update": "Mettre à jour",
     "plan_updated": "Plan du restaurant mis à jour.",
@@ -455,7 +474,7 @@
     "failed": "Formulaire invalide"
   },
   "upload": {
-    "too_large": "Fichier trop volumineux (max 4 Mo)",
+    "too_large": "Image trop volumineuse (max 6 Mo) — veuillez utiliser une image plus petite",
     "bad_type": "Format d'image non supporté (JPEG, PNG, WebP uniquement)",
     "error_generic": "Échec du téléversement"
   },

@@ -161,3 +161,22 @@
     }
   });
 })();
+
+// ── Client-side image size guard (6 MB) ───────────────────────
+// Blocks submission early and shows a clear message instead of a server round-trip.
+document.addEventListener("change", function (e) {
+  var input = e.target;
+  if (!input || input.type !== "file" || !/image/i.test(input.accept || "image")) return;
+  var maxBytes = 6 * 1024 * 1024;
+  var files = Array.prototype.slice.call(input.files || []);
+  if (!files.length) return;
+  var tooBig = files.filter(function (f) { return f.size > maxBytes; });
+  if (tooBig.length) {
+    input.value = ""; // clear selection so the form isn't stuck
+    alert(
+      (window.__uploadTooLargeMsg ||
+        "Image too large (max 6 MB) — please use a smaller image") +
+      "\n" + tooBig.map(function (f) { return "• " + f.name; }).join("\n")
+    );
+  }
+});

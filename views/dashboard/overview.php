@@ -17,6 +17,35 @@
             </div>
         </div>
 
+        <?php if (($r['plan'] ?? '') === 'permanent'): ?>
+            <div class="card plan-banner plan-banner-permanent">
+                <span class="plan-banner-icon">∞</span>
+                <div>
+                    <strong><?= e(t('perm.active_title')) ?></strong>
+                    <p class="muted small"><?= e(t('perm.active_desc')) ?></p>
+                </div>
+            </div>
+        <?php else: ?>
+            <div class="card plan-banner">
+                <div>
+                    <strong>
+                        <?= e(t('perm.banner_title')) ?>
+                        <?php if ($planDaysLeft !== null): ?>
+                            <span class="badge <?= $planDaysLeft <= 7 ? 'badge-orange' : 'badge-gray' ?>">
+                                <?= e(t('admin.plan_days', ['days' => $planDaysLeft])) ?>
+                            </span>
+                        <?php endif; ?>
+                    </strong>
+                    <p class="muted small"><?= e(t('perm.banner_desc')) ?></p>
+                </div>
+                <form method="post" action="<?= url('dashboard/plan/permanent') ?>" class="inline"
+                    onsubmit="return confirm('<?= e(t('perm.request_confirm')) ?>');">
+                    <?= csrf_field() ?>
+                    <button type="submit" class="btn btn-primary">∞ <?= e(t('perm.upgrade_cta')) ?></button>
+                </form>
+            </div>
+        <?php endif; ?>
+
         <div class="stat-grid">
             <div class="stat-card">
                 <span class="stat-value"><?= count($categories) ?></span>

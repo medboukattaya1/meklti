@@ -37,6 +37,7 @@ class RestaurantController
         View::render('dashboard/overview', [
             'title' => t('nav.overview'),
             'r' => $r,
+            'planDaysLeft' => $this->restaurants->planDaysLeft($r),
             'categories' => $cats,
             'items' => $items,
             'featured' => array_values(array_filter($items, fn($i) => !empty($i['featured']))),
@@ -44,6 +45,36 @@ class RestaurantController
             'publicUrl' => $this->restaurants->publicUrl($r),
             'status' => $this->restaurants->openingStatus($r),
         ], 'layouts/dashboard.php');
+    }
+
+    /** Owner requests a permanent subscription (250 TND) — notifies the admin. */
+    public function requestPermanent(): void
+    {
+        $user = current_user();
+        $r = $this->myRestaurant();
+        if (($r['plan'] ?? '') === 'permanent') {
+            redirect('dashboard');
+        }
+        // store the request so the admin sees it in the admin panel
+        (new JsonStorage('permanent_requests.json'))->insert([
+            'id' => uid('perfreq'),
+            'restaurantId' => $r['id'],
+            'restaurantName' => $r['name'],
+            'ownerName' => $user['name'],
+            'ownerEmail' => $user['email'],
+            'status' => 'pending',
+            'price' => PERMANENT_PLAN_PRICE,
+            'createdAt' => gmdate('c'),
+        ]);
+        // email the admin (best effort)
+        $link = url('admin/restaurants');
+        $esc = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
+        $html = '<p><strong>' . $esc($r['name']) . '</strong> (' . $esc($user['email']) . ') '
+            . $esc(t('perm.mail_body')) . ' — ' . PERMANENT_PLAN_PRICE . ' ' . DEFAULT_CURRENCY
+            . '</p><p><a href="' . $esc($link) . '">' . $esc(t('perm.mail_cta')) . '</a></p>';
+        (new Mailer())->send(CONTACT_TO, '[Meklti] ' . t('perm.mail_subject'), $html, strip_tags($html));
+        flash('success', t('perm.request_sent'));
+        redirect('dashboard');
     }
 
     public function restaurantForm(): void
@@ -79,6 +110,8 @@ class RestaurantController
             $errors['phone'] = $msg;
         if ($email && ($msg = ValidationHelper::email($email)))
             $errors['email'] = $msg;
+        elseif ($email && $this->restaurants->emailExists($email, $r['id']))
+            $errors['email'] = t('validation.email_taken');
         if ($mapsUrl && !filter_var($mapsUrl, FILTER_VALIDATE_URL))
             $errors['mapsUrl'] = t('validation.url');
         if ($website && !filter_var($website, FILTER_VALIDATE_URL))

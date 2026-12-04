@@ -118,3 +118,11 @@ code {
   background: var(--accent);
   color: #fff;
 }
+
+/* Permanent pricing card — third option */
+.pricing-card--permanent .price-amount {
+    color: var(--primary);
+}
+.pricing-card--permanent .price-period::first-letter {
+    color: var(--primary);
+}

@@ -41,14 +41,25 @@ class RestaurantService
     }
 
     // ─── Plans ───────────────────────────────────────────────────────────
-    // trial   → 1 month from onboarding finish (or registration)
-    // annual  → 1 year from the moment the admin upgrades
+    // trial      → 1 month from onboarding finish (or registration)
+    // annual     → 1 year from the moment the admin upgrades
+    // permanent  → never expires
 
     public const PLAN_DURATIONS = ['trial' => 30, 'annual' => 365];
 
-    /** Grant/extend a plan; starts now (or extends an unexpired plan). */
+    /** Grant/extend a plan; starts now (or extends an unexpired plan). 'permanent' never expires. */
     public function grantPlan(string $restaurantId, string $plan): bool
     {
+        if ($plan === 'permanent') {
+            $r = $this->get($restaurantId);
+            if (!$r)
+                return false;
+            return $this->update($restaurantId, [
+                'plan' => 'permanent',
+                'planStartedAt' => gmdate('c'),
+                'planExpiresAt' => null,
+            ]);
+        }
         $days = self::PLAN_DURATIONS[$plan] ?? null;
         if ($days === null)
             return false;
@@ -68,18 +79,21 @@ class RestaurantService
         ]);
     }
 
-    /** Plan is active when not expired. Restaurants without a plan field yet
-     *  (legacy) count as active to avoid locking existing pages. */
+    /** Plan is active when not expired (or when permanent / legacy — no expiry). */
     public function planActive(array $r): bool
     {
-        if (!isset($r['planExpiresAt']))
+        if (($r['plan'] ?? '') === 'permanent')
+            return true;
+        if (!isset($r['planExpiresAt']) || $r['planExpiresAt'] === null)
             return true; // legacy restaurant — grandfathered
         return strtotime($r['planExpiresAt']) > time();
     }
 
     public function planDaysLeft(array $r): ?int
     {
-        if (!isset($r['planExpiresAt']))
+        if (($r['plan'] ?? '') === 'permanent')
+            return null; // permanent — no countdown
+        if (!isset($r['planExpiresAt']) || $r['planExpiresAt'] === null)
             return null;
         return max(0, (int) ceil((strtotime($r['planExpiresAt']) - time()) / 86400));
     }
@@ -92,6 +106,18 @@ class RestaurantService
     public function slugExists(string $slug): bool
     {
         return $this->bySlug($slug) !== null;
+    }
+
+    /** Check if an email is already used by another restaurant (case-insensitive). */
+    public function emailExists(string $email, ?string $excludeId = null): bool
+    {
+        $email = mb_strtolower(trim($email));
+        if ($email === '')
+            return false;
+        return $this->restaurants->findWhere(fn($r) =>
+            mb_strtolower(trim($r['email'] ?? '')) === $email &&
+            ($excludeId === null || ($r['id'] ?? '') !== $excludeId)
+        ) !== null;
     }
 
     public function suggestSlugs(string $base): array

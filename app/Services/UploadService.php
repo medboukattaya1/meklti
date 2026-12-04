@@ -15,6 +15,10 @@ class UploadService
             return '';
         }
         $file = $_FILES[$field];
+        if ($file['error'] === UPLOAD_ERR_INI_SIZE || $file['error'] === UPLOAD_ERR_FORM_SIZE) {
+            $error = 'upload.too_large';
+            return '';
+        }
         if ($file['error'] !== UPLOAD_ERR_OK) {
             $error = 'upload.error_generic';
             return '';

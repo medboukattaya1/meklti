@@ -1,4 +1,16 @@
 {
+  "perm": {
+    "banner_title": "Your subscription",
+    "banner_desc": "Get a permanent subscription — one payment, your menu stays online forever.",
+    "upgrade_cta": "Permanent — 250 TND",
+    "request_confirm": "Request the permanent subscription (250 TND)? The admin will contact you to arrange payment.",
+    "request_sent": "Request sent! The admin will contact you for the 250 TND payment.",
+    "active_title": "Permanent subscription active",
+    "active_desc": "Your menu stays online forever. No renewal needed.",
+    "mail_subject": "Permanent subscription request",
+    "mail_body": "requested a permanent subscription",
+    "mail_cta": "Open admin panel"
+  },
   "account": {
     "title": "My account",
     "help": "Update your login email or password.",
@@ -90,6 +102,12 @@
     "annual_name": "Annual plan",
     "annual_period": "/ year",
     "annual_badge": "Most popular",
+    "permanent_name": "Permanent",
+    "permanent_period": "one payment",
+    "pm1": "Everything in the annual plan",
+    "pm2": "Never expires — no renewal",
+    "pm3": "Menu stays online forever",
+    "pm4": "Priority support",
     "p1": "Full restaurant profile",
     "p2": "Unlimited menu items",
     "p3": "QR code",
@@ -370,6 +388,7 @@
     "plan": "Plan",
     "plan_trial": "1-month trial",
     "plan_annual": "Annual (1 year)",
+    "plan_permanent": "Permanent subscription",
     "plan_legacy": "Unlimited plan (legacy)",
     "plan_update": "Update",
     "plan_updated": "Restaurant plan updated.",
@@ -452,7 +471,7 @@
     "failed": "Invalid form"
   },
   "upload": {
-    "too_large": "File too large (max 4 MB)",
+    "too_large": "Image too large (max 6 MB) — please use a smaller image",
     "bad_type": "Unsupported image format (JPEG, PNG, WebP only)",
     "error_generic": "Upload failed"
   },

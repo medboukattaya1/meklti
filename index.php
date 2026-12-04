@@ -45,6 +45,15 @@ foreach ([
 
 session_boot();
 
+// A POST that exceeded post_max_size arrives with empty $_POST/$_FILES —
+// handle it gracefully (flash + redirect) instead of failing CSRF with a 500-ish flow.
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST'
+    && empty($_POST) && empty($_FILES)
+    && ((int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0)) {
+    flash('error', t('upload.too_large'));
+    redirect($_SERVER['HTTP_REFERER'] ?? current_path() ?: '');
+}
+
 $path = trim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '/', '/');
 // strip subdirectory base (when public/ is not the docroot)
 $base = trim(parse_url(BASE_URL, PHP_URL_PATH) ?? '', '/');
@@ -260,6 +269,9 @@ try {
             break;
 
         // ─── QR ─────────────────────────────────────────────────────────
+        case $path === 'dashboard/plan/permanent' && $method === 'POST':
+            AuthMiddleware::handle(); CsrfMiddleware::handle(); (new RestaurantController())->requestPermanent();
+            break;
         case $path === 'dashboard/qr/download.png':
             AuthMiddleware::handle(); (new QRController())->downloadPng();
             break;

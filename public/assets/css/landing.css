@@ -172,6 +172,9 @@ body.nav-open { overflow: hidden; }
 @media (min-width: 700px) {
     .pricing-grid { grid-template-columns: repeat(2, 1fr); }
 }
+@media (min-width: 1000px) {
+    .pricing-grid { grid-template-columns: repeat(3, 1fr); }
+}
 
 /* CTA */
 .section-cta { background: var(--primary); color: #fff; }
